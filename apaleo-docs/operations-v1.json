@@ -1,0 +1,1127 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "apaleo Operations API",
+    "description": "Operational tasks like posting revenues, setting housekeeping status and processing no shows, etc.",
+    "version": "v1"
+  },
+  "paths": {
+    "/operations/v1/maintenances": {
+      "get": {
+        "tags": [
+          "Maintenance"
+        ],
+        "summary": "Get list of maintenances",
+        "description": "Get a list of maintenances matching your filter.<br>You must have at least one of these scopes: 'maintenances.read, maintenances.manage'.",
+        "operationId": "OperationsMaintenancesGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyId",
+            "description": "Filter result by property id",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "unitId",
+            "description": "Filter result by unit id",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "description": "Filter all maintenance windows that end after the specified date and time<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "description": "Filter all maintenance windows that start before the specified date and time<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "in": "query",
+            "name": "types",
+            "description": "Filter result by maintenance types",
+            "type": "array",
+            "items": {
+              "enum": [
+                "OutOfService",
+                "OutOfOrder",
+                "OutOfInventory"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageNumber",
+            "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content.",
+            "type": "integer",
+            "default": 1
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "description": "Items per page. Default: 500. Maximum: 500.",
+            "type": "integer",
+            "default": 500
+          },
+          {
+            "in": "query",
+            "name": "expand",
+            "description": "List of all embedded resources that should be expanded in the response. Possible values are: unit. All other values will be silently ignored.",
+            "type": "array",
+            "items": {
+              "enum": [
+                "unit"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Return all maintenances.",
+            "schema": {
+              "$ref": "#/definitions/MaintenanceListModel"
+            }
+          },
+          "204": {
+            "description": "No maintenances for this unit could be found."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "maintenances.read",
+              "maintenances.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Maintenance"
+        ],
+        "summary": "Create a new maintenance window",
+        "description": "Use this call to create a new maintenance window for the given unit. You can only create maintenances for today and days in the future.<br>You must have at least one of these scopes: 'maintenances.create, maintenances.manage'.",
+        "operationId": "OperationsMaintenancesPost",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "description": "Unique key for safely retrying requests without accidentally performing the same operation twice. \nWe'll always send back the same response for requests made with the same key, \nand keys can't be reused with different request parameters. Keys expire after 24 hours.",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "The definition of the maintenance.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateMaintenanceModel"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Creation of the new maintenance was successful.",
+            "schema": {
+              "$ref": "#/definitions/MaintenanceCreatedModel"
+            },
+            "headers": {
+              "Location": {
+                "description": "The location of the created resource.",
+                "type": "string"
+              }
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "maintenances.create",
+              "maintenances.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/operations/v1/maintenances/$count": {
+      "get": {
+        "tags": [
+          "Maintenance"
+        ],
+        "summary": "Returns number of maintenances",
+        "description": "Returns the number of maintenances matching your filter.<br>You must have at least one of these scopes: 'maintenances.read, maintenances.manage'.",
+        "operationId": "OperationsMaintenances$countGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyId",
+            "description": "Filter result by property id",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "unitId",
+            "description": "Filter result by unit id",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "description": "Filter all maintenance windows that end after the specified date and time<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "description": "Filter all maintenance windows that start before the specified date and time<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "in": "query",
+            "name": "types",
+            "description": "Filter result by maintenance types",
+            "type": "array",
+            "items": {
+              "enum": [
+                "OutOfService",
+                "OutOfOrder",
+                "OutOfInventory"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Count of maintenances",
+            "schema": {
+              "$ref": "#/definitions/CountModel"
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "maintenances.read",
+              "maintenances.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/operations/v1/maintenances/bulk": {
+      "post": {
+        "tags": [
+          "Maintenance"
+        ],
+        "summary": "Create multiple maintenances",
+        "description": "Use this call to create multiple maintenances.<br>You must have at least one of these scopes: 'maintenances.create, setup.manage'.",
+        "operationId": "OperationsMaintenancesBulkPost",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "description": "Unique key for safely retrying requests without accidentally performing the same operation twice. \nWe'll always send back the same response for requests made with the same key, \nand keys can't be reused with different request parameters. Keys expire after 24 hours.",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "The definition of the maintenances.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/BulkCreateMaintenancesModel"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "schema": {
+              "$ref": "#/definitions/BulkMaintenancesCreatedModel"
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "maintenances.create",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/operations/v1/maintenances/{id}": {
+      "patch": {
+        "tags": [
+          "Maintenance"
+        ],
+        "summary": "Modify a maintenance",
+        "description": "You can only change maintenances which are in the future or still ongoing today.\r\nHere is the list of operations that are currently allowed:\r\n- Add, replace and remove Description\r\n- Replace From and To. 'From' cannot be changed, if the maintenance started yesterday or before.<br>You must have this scope: 'maintenances.manage'.",
+        "operationId": "OperationsMaintenancesByIdPatch",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The ID of the maintenance.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Define the list of operations to be applied to the resource. Learn more about JSON Patch here: http://jsonpatch.com/.",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Operation"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The maintenance was successfully modified."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "maintenances.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Maintenance"
+        ],
+        "summary": "Delete a maintenance",
+        "description": "Use this call to delete a maintenance. It is not possible to delete maintenances that started yesterday or earlier.<br>You must have at least one of these scopes: 'maintenances.delete, maintenances.manage'.",
+        "operationId": "OperationsMaintenancesByIdDelete",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The ID of the maintenance.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deletion of the maintenance was successful."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "maintenances.delete",
+              "maintenances.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "Maintenance"
+        ],
+        "summary": "Get a specific maintenance",
+        "description": "Get a specific maintenance by ID.<br>You must have at least one of these scopes: 'maintenances.read, maintenances.manage'.",
+        "operationId": "OperationsMaintenancesByIdGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The ID of the maintenance.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "expand",
+            "description": "List of all embedded resources that should be expanded in the response. Possible values are: unit. All other values will be silently ignored.",
+            "type": "array",
+            "items": {
+              "enum": [
+                "unit"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Return all the data for the maintenance.",
+            "schema": {
+              "$ref": "#/definitions/MaintenanceModel"
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "maintenances.read",
+              "maintenances.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "head": {
+        "tags": [
+          "Maintenance"
+        ],
+        "summary": "Check if a maintenance exists",
+        "description": "Check if a maintenance exists by ID.<br>You must have at least one of these scopes: 'maintenances.read, maintenances.manage'.",
+        "operationId": "OperationsMaintenancesByIdHead",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The ID of the maintenance.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The maintenance exists."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "maintenances.read",
+              "maintenances.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/operations/v1/night-audit": {
+      "put": {
+        "tags": [
+          "Operations"
+        ],
+        "summary": "Performs the night audit for one property.",
+        "description": "The night audit will post all charges for services that were delivered on the past business day in the folio and set all occupied rooms to 'Dirty'<br>You must have at least one of these scopes: 'operations.manage, operations.trigger-night-audit'.",
+        "operationId": "OperationsNight-auditPut",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyId",
+            "description": "The property the night audit should be performed for",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "setReservationsToNoShow",
+            "description": "Flag if reservations in the state confirmed, which should have been checked in by now, should be marked as no show.\r\n            \r\nThe default value is true and we strongly advise against setting it to false,\r\nbecause different reports rely on setting reservations which were not checked in correctly to no show.",
+            "type": "boolean"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "operations.manage",
+              "operations.trigger-night-audit",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/operations/v1/units-condition": {
+      "put": {
+        "tags": [
+          "Operations"
+        ],
+        "summary": "Change the condition of a unit",
+        "description": "<br>You must have this scope: 'operations.change-room-state'.",
+        "operationId": "OperationsUnits-conditionPut",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Array of unit Ids with their respective new condition",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ReplaceUnitConditionListModel"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The unit condition has been updated"
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "operations.change-room-state",
+              "admin"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "BulkCreateMaintenancesModel": {
+      "required": [
+        "maintenances"
+      ],
+      "type": "object",
+      "properties": {
+        "maintenances": {
+          "description": "The list of maintenances",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CreateMaintenanceModel"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"maintenances\": [\n    {\n      \"unitId\": \"MUC-JQI\",\n      \"from\": \"2026-04-09T13:38:06+02:00\",\n      \"to\": \"2026-04-11T13:38:06+02:00\",\n      \"type\": \"OutOfService\",\n      \"description\": \"The remote control for the TV needs to be replaced.\"\n    },\n    {\n      \"unitId\": \"MUC-MTA\",\n      \"from\": \"2026-04-09T13:38:06+02:00\",\n      \"to\": \"2026-04-11T13:38:06+02:00\",\n      \"type\": \"OutOfService\",\n      \"description\": \"The remote control for the TV needs to be replaced.\"\n    }\n  ]\n}"
+    },
+    "BulkMaintenancesCreatedModel": {
+      "required": [
+        "ids"
+      ],
+      "type": "object",
+      "properties": {
+        "ids": {
+          "description": "The maintenance ids",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"ids\": [\n    \"MUC-JQI-SGHZD\",\n    \"MUC-JQI-GSZGK\"\n  ]\n}"
+    },
+    "CountModel": {
+      "required": [
+        "count"
+      ],
+      "type": "object",
+      "properties": {
+        "count": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"count\": 50\n}"
+    },
+    "CreateMaintenanceModel": {
+      "description": "With this request you can create a maintenance window for a unit",
+      "required": [
+        "from",
+        "to",
+        "type",
+        "unitId"
+      ],
+      "type": "object",
+      "properties": {
+        "unitId": {
+          "description": "The id of the unit",
+          "type": "string"
+        },
+        "from": {
+          "format": "date-time",
+          "description": "Date and time the maintenance begins. Has to be today or on a day in the future<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "to": {
+          "format": "date-time",
+          "description": "Date and time the maintenance ends. Has to be later than from<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "type": {
+          "description": "The type of maintenance that is planned for the unit. A small repair (OutOfService),\r\na bigger disfunction that does not allow to sell the unit (OutOfOrder) or is it\r\nunder construction (OutOfInventory)",
+          "enum": [
+            "OutOfService",
+            "OutOfOrder",
+            "OutOfInventory"
+          ],
+          "type": "string"
+        },
+        "description": {
+          "description": "Description of the maintenance",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"unitId\": \"MUC-JQI\",\n  \"from\": \"2026-04-09T13:38:06+02:00\",\n  \"to\": \"2026-04-11T13:38:06+02:00\",\n  \"type\": \"OutOfService\",\n  \"description\": \"The remote control for the TV needs to be replaced.\"\n}"
+    },
+    "EmbeddedUnitModel": {
+      "required": [
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The unit id",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name for the unit",
+          "type": "string"
+        },
+        "description": {
+          "description": "The description for the unit",
+          "type": "string"
+        },
+        "unitGroupId": {
+          "description": "The unit group id",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MaintenanceCreatedModel": {
+      "required": [
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The id for the scheduled maintenance",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"id\": \"MUC-JQI-SGHZD\"\n}"
+    },
+    "MaintenanceItemModel": {
+      "required": [
+        "from",
+        "id",
+        "to",
+        "type",
+        "unit"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The id for the scheduled maintenance",
+          "type": "string"
+        },
+        "unit": {
+          "$ref": "#/definitions/EmbeddedUnitModel"
+        },
+        "from": {
+          "format": "date-time",
+          "description": "Date and time the scheduled maintenance window starts<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "to": {
+          "format": "date-time",
+          "description": "Date and time the scheduled maintenance window ends<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "type": {
+          "description": "The type of maintenance that is planned for the unit. A small repair (OutOfService),\r\na bigger disfunction that does not allow to sell the unit (OutOfOrder) or is it\r\neven under construction and should reduce the house count (OutOfInventory)",
+          "enum": [
+            "OutOfService",
+            "OutOfOrder",
+            "OutOfInventory"
+          ],
+          "type": "string"
+        },
+        "description": {
+          "description": "The description text for the maintenance",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MaintenanceListModel": {
+      "required": [
+        "count",
+        "maintenances"
+      ],
+      "type": "object",
+      "properties": {
+        "maintenances": {
+          "description": "List of maintenances",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MaintenanceItemModel"
+          }
+        },
+        "count": {
+          "format": "int64",
+          "description": "Total count of items",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"maintenances\": [\n    {\n      \"id\": \"MUC-JQI-SGHZD\",\n      \"unit\": {\n        \"id\": \"MUC-JQI\",\n        \"name\": \"A.102\",\n        \"description\": \"Double room\",\n        \"unitGroupId\": \"MUC-DBL\"\n      },\n      \"from\": \"2026-04-09T13:38:06.7730448+02:00\",\n      \"to\": \"2026-04-11T13:38:06.7730448+02:00\",\n      \"type\": \"OutOfService\",\n      \"description\": \"The remote control for the TV needs to be replaced.\"\n    },\n    {\n      \"id\": \"MUC-MTA-GSZGK\",\n      \"unit\": {\n        \"id\": \"MUC-MTA\",\n        \"name\": \"A.101\",\n        \"description\": \"Single room\",\n        \"unitGroupId\": \"MUC-SGL\"\n      },\n      \"from\": \"2026-04-13T15:38:06.7730448+02:00\",\n      \"to\": \"2026-04-15T13:38:06.7730448+02:00\",\n      \"type\": \"OutOfOrder\",\n      \"description\": \"Wall tiles came down in the bathroom, needs some refurbishment.\"\n    }\n  ],\n  \"count\": 0\n}"
+    },
+    "MaintenanceModel": {
+      "required": [
+        "from",
+        "id",
+        "to",
+        "type",
+        "unit"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The id for the scheduled maintenance",
+          "type": "string"
+        },
+        "unit": {
+          "$ref": "#/definitions/EmbeddedUnitModel"
+        },
+        "from": {
+          "format": "date-time",
+          "description": "Date and time the scheduled maintenance window starts<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "to": {
+          "format": "date-time",
+          "description": "Date and time the scheduled maintenance window ends<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "type": {
+          "description": "The type of maintenance that is planned for the unit. A small repair (OutOfService),\r\na bigger disfunction that does not allow to sell the unit (OutOfOrder) or is it\r\neven under construction and should reduce the house count (OutOfInventory)",
+          "enum": [
+            "OutOfService",
+            "OutOfOrder",
+            "OutOfInventory"
+          ],
+          "type": "string"
+        },
+        "description": {
+          "description": "The description text for the maintenance",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"id\": \"APALEO.API.MODULES.COMMON.MODELS.REFERENCES.EMBEDDEDUNITMODEL-SGHZD\",\n  \"unit\": {\n    \"id\": \"MUC-JQI\",\n    \"name\": \"A.102\",\n    \"description\": \"Double room\",\n    \"unitGroupId\": \"MUC-DBL\"\n  },\n  \"from\": \"2026-04-09T13:38:06+02:00\",\n  \"to\": \"2026-04-11T13:38:06+02:00\",\n  \"type\": \"OutOfService\",\n  \"description\": \"The remote control for the TV needs to be replaced.\"\n}"
+    },
+    "MessageItemCollection": {
+      "type": "object",
+      "properties": {
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "Operation": {
+      "type": "object",
+      "properties": {
+        "value": { },
+        "path": {
+          "type": "string"
+        },
+        "op": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ReplaceUnitConditionListModel": {
+      "required": [
+        "unitsConditions"
+      ],
+      "type": "object",
+      "properties": {
+        "unitsConditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ReplaceUnitConditionModel"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"unitsConditions\": [\n    {\n      \"id\": \"UNI-EXA\",\n      \"condition\": \"Clean\"\n    },\n    {\n      \"id\": \"UNI-DBL\",\n      \"condition\": \"Dirty\"\n    }\n  ]\n}"
+    },
+    "ReplaceUnitConditionModel": {
+      "required": [
+        "condition",
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "condition": {
+          "enum": [
+            "Clean",
+            "CleanToBeInspected",
+            "Dirty"
+          ],
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"id\": \"UNI-EXA\",\n  \"condition\": \"Clean\"\n}"
+    }
+  },
+  "securityDefinitions": {
+    "oauth2": {
+      "type": "oauth2",
+      "flow": "implicit",
+      "authorizationUrl": "https://identity.apaleo.com/connect/authorize",
+      "scopes": {
+        "admin": "Full access",
+        "reservations.import": "Import reservations"
+      }
+    }
+  }
+}

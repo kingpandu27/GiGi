@@ -1,0 +1,696 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "apaleo Account API",
+    "description": "Manage accounts, subscriptions and more.",
+    "version": "v1"
+  },
+  "paths": {
+    "/account/v1/accounts/current": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Returns the current account.",
+        "description": "Retrieves information about the current account.<br>You need to be authorized (no particular scope required)",
+        "operationId": "AccountAccountsCurrentGet",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "schema": {
+              "$ref": "#/definitions/AccountModel"
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [ ]
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Replaces an existing account.",
+        "description": "Completely replaces an account with the new definition passed in. The old data will be lost.<br>You must have this scope: 'account.manage'.",
+        "operationId": "AccountAccountsCurrentPut",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "The definition of the account.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ReplaceAccountModel"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The account has been replaced."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "account.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/account/v1/accounts": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Returns all accounts",
+        "description": "Get the list of accounts.<br>You must have this scope: 'accounts.read'.",
+        "operationId": "AccountAccountsGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "accountCodes",
+            "description": "Filter result by requested codes",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Return all accounts.",
+            "schema": {
+              "$ref": "#/definitions/AccountListModel"
+            }
+          },
+          "204": {
+            "description": "There are no accounts found."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "accounts.read"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Creates an account with an admin user.",
+        "description": "Use this call to create a new account.<br>You must have this scope: 'account.create'.",
+        "operationId": "AccountAccountsPost",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "description": "Unique key for safely retrying requests without accidentally performing the same operation twice. \nWe'll always send back the same response for requests made with the same key, \nand keys can't be reused with different request parameters. Keys expire after 24 hours.",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "The definition of the account.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateAccountModel"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Creation of the new account was successful.",
+            "schema": {
+              "$ref": "#/definitions/AccountCreatedModel"
+            },
+            "headers": {
+              "Location": {
+                "description": "The location of the created resource.",
+                "type": "string"
+              }
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "account.create"
+            ]
+          }
+        ]
+      }
+    },
+    "/account/v1/account-actions/current/suspend": {
+      "put": {
+        "tags": [
+          "AccountActions"
+        ],
+        "summary": "Suspend the account.",
+        "description": "Suspends the current account.\r\nThis changes the account type to 'Suspended'.<br>You must have this scope: 'account.manage'.",
+        "operationId": "AccountAccount-actionsCurrentSuspendPut",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "204": {
+            "description": "Suspension of the account was successful."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "account.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/account/v1/account-actions/current/set-live": {
+      "put": {
+        "tags": [
+          "AccountActions"
+        ],
+        "summary": "Move the account to live.",
+        "description": "Move the current account to live.\r\nThis changes the account type to 'Live'.<br>You must have this scope: 'account.manage'.",
+        "operationId": "AccountAccount-actionsCurrentSet-livePut",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "204": {
+            "description": "Moving account to live was successful."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "account.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "AccountCreatedModel": {
+      "required": [
+        "code"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "description": "Account code",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"code\": \"DEMO\"\n}"
+    },
+    "AccountItemModel": {
+      "required": [
+        "code",
+        "name",
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "description": "The code for the account that can be shown in reports and table views",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name for the account, which usually should be the company name",
+          "minLength": 1,
+          "type": "string"
+        },
+        "description": {
+          "description": "The description for the account",
+          "type": "string"
+        },
+        "type": {
+          "description": "Type of the account",
+          "enum": [
+            "Trial",
+            "Live",
+            "Suspended",
+            "Development"
+          ],
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AccountListModel": {
+      "required": [
+        "accounts",
+        "count"
+      ],
+      "type": "object",
+      "properties": {
+        "accounts": {
+          "description": "List of accounts",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AccountItemModel"
+          }
+        },
+        "count": {
+          "format": "int64",
+          "description": "Total count of items",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"accounts\": [\n    {\n      \"code\": \"DEMO\",\n      \"name\": \"Demo Account\",\n      \"description\": \"This is the demo account\",\n      \"type\": \"Trial\"\n    }\n  ],\n  \"count\": 0\n}"
+    },
+    "AccountModel": {
+      "required": [
+        "code",
+        "defaultLanguage",
+        "name",
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "description": "The code for the account that can be shown in reports and table views",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name for the account, which usually should be the company name",
+          "minLength": 1,
+          "type": "string"
+        },
+        "description": {
+          "description": "The description for the account",
+          "type": "string"
+        },
+        "defaultLanguage": {
+          "description": "The default language two-letter language code (ISO Alpha-2) for the account",
+          "type": "string"
+        },
+        "logoUrl": {
+          "description": "The URL of the account logo",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/definitions/AddressModel"
+        },
+        "type": {
+          "description": "Type of the account",
+          "enum": [
+            "Trial",
+            "Live",
+            "Suspended",
+            "Development"
+          ],
+          "type": "string"
+        },
+        "additionallySupportedCountries": {
+          "description": "The list of supported countries\r\nallowed values: AD, AE, AL, AR, AW, AZ, BG, BW, CA, CR, CV, CZ, GR, HR, HU, ID, IE, IT, IS, JP, KP, LI, LT, MA, MC, MG, MT, MX, MY, NG, NO, NZ, PF, PH, PT, RE, RS, SA, SE, SI, SK, TW, US, ZA",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"code\": \"DEMO\",\n  \"name\": \"Demo Account\",\n  \"description\": \"This is the demo account\",\n  \"defaultLanguage\": \"en\",\n  \"logoUrl\": \"logo.png\",\n  \"location\": {\n    \"addressLine1\": \"My Street 1\",\n    \"postalCode\": \"12345\",\n    \"city\": \"MyCity\",\n    \"countryCode\": \"GB\"\n  },\n  \"type\": \"Trial\",\n  \"additionallySupportedCountries\": [\n    \"ES\",\n    \"FR\"\n  ]\n}"
+    },
+    "AddressModel": {
+      "required": [
+        "addressLine1",
+        "city",
+        "countryCode",
+        "postalCode"
+      ],
+      "type": "object",
+      "properties": {
+        "addressLine1": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "addressLine2": {
+          "type": "string"
+        },
+        "postalCode": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "city": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "regionCode": {
+          "type": "string"
+        },
+        "countryCode": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CreateAccountModel": {
+      "required": [
+        "defaultLanguage",
+        "name",
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "description": "The code for the account that can be shown in reports and table views. If not set, random one will be generated",
+          "maxLength": 10,
+          "minLength": 3,
+          "pattern": "^[a-zA-Z0-9_]*$",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name for the account, which usually should be the company name",
+          "minLength": 1,
+          "type": "string"
+        },
+        "description": {
+          "description": "The description for the account",
+          "type": "string"
+        },
+        "defaultLanguage": {
+          "description": "The default language code for the account",
+          "maxLength": 2,
+          "minLength": 2,
+          "type": "string"
+        },
+        "logoUrl": {
+          "description": "The URL of the account logo",
+          "type": "string"
+        },
+        "type": {
+          "description": "Set the type of the account",
+          "enum": [
+            "Trial",
+            "Live",
+            "Suspended",
+            "Development"
+          ],
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/definitions/CreateAddressModel"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"code\": \"DEMO\",\n  \"name\": \"Demo Account\",\n  \"description\": \"This is the demo account\",\n  \"defaultLanguage\": \"en\",\n  \"logoUrl\": \"logo.png\",\n  \"type\": \"Trial\",\n  \"location\": {\n    \"addressLine1\": \"My Street 1\",\n    \"postalCode\": \"12345\",\n    \"city\": \"MyCity\",\n    \"countryCode\": \"GB\"\n  }\n}"
+    },
+    "CreateAddressModel": {
+      "required": [
+        "addressLine1",
+        "city",
+        "countryCode",
+        "postalCode"
+      ],
+      "type": "object",
+      "properties": {
+        "addressLine1": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "addressLine2": {
+          "type": "string"
+        },
+        "postalCode": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "city": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "regionCode": {
+          "description": "The ISO 3166-2 code",
+          "maxLength": 6,
+          "minLength": 2,
+          "type": "string"
+        },
+        "countryCode": {
+          "description": "The country code, in ISO 3166-1 alpha-2 code",
+          "maxLength": 2,
+          "minLength": 2,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MessageItemCollection": {
+      "type": "object",
+      "properties": {
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "ReplaceAccountModel": {
+      "description": "With this request you can modify an account",
+      "required": [
+        "name"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The name for the account, which usually should be the company name",
+          "minLength": 1,
+          "type": "string"
+        },
+        "description": {
+          "description": "The description for the account",
+          "type": "string"
+        },
+        "logoUrl": {
+          "description": "The URL of the account logo",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/definitions/CreateAddressModel"
+        },
+        "additionallySupportedCountries": {
+          "description": "The list of supported countries",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"name\": \"Demo Account\",\n  \"description\": \"This is the demo account\",\n  \"logoUrl\": \"logo.png\",\n  \"location\": {\n    \"addressLine1\": \"My Street 1\",\n    \"postalCode\": \"12345\",\n    \"city\": \"MyCity\",\n    \"countryCode\": \"GB\"\n  }\n}"
+    }
+  },
+  "securityDefinitions": {
+    "oauth2": {
+      "type": "oauth2",
+      "flow": "implicit",
+      "authorizationUrl": "https://identity.apaleo.com/connect/authorize",
+      "scopes": {
+        "admin": "Full access",
+        "reservations.import": "Import reservations"
+      }
+    }
+  }
+}

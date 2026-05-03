@@ -1,0 +1,285 @@
+
+--- account-v1.json ---
+GET /account/v1/accounts/current - Returns the current account.
+PUT /account/v1/accounts/current - Replaces an existing account.
+GET /account/v1/accounts - Returns all accounts
+POST /account/v1/accounts - Creates an account with an admin user.
+PUT /account/v1/account-actions/current/suspend - Suspend the account.
+PUT /account/v1/account-actions/current/set-live - Move the account to live.
+
+--- availability-v1.json ---
+GET /availability/v1/units - Get a list of all available units in a property
+GET /availability/v1/unit-groups - Get a list of all available unit groups in a property
+PATCH /availability/v1/unit-groups/{id} - Allows to modify the unit group availability
+GET /availability/v1/services - Get a list of all available services in a property
+PATCH /availability/v1/properties/{id} - Allows to modify availability of a given property.
+GET /availability/v1/properties/{id} - Get house-level overbooking for a given property.
+GET /availability/v1/reservations/{id}/units - Get a list of all available units for a reservation
+
+--- booking-v1.json ---
+POST /booking/v1/authorizations/by-link - Creates a link to a payment form that allows guests to complete the authorization
+POST /booking/v1/authorizations/by-terminal - Creates the authorization by using the terminal
+POST /booking/v1/authorizations/by-payment-account - Creates authorization by using a previously created payment account
+POST /booking/v1/authorizations/by-authorization - Creates the authorization based on an existing pre-authorization created prior directly with the payment service provider
+GET /booking/v1/authorizations/{id} - Returns a single authorization by ID
+GET /booking/v1/authorizations - Returns a list of authorizations based on the query parameters
+PUT /booking/v1/authorization-actions/{authorizationId}/cancel - Cancels the authorization
+PUT /booking/v1/authorization-actions/{authorizationId}/refresh - Updates the requested amount and extends the expiry date of the authorization
+PUT /booking/v1/authorization-actions/{authorizationId}/expire-payment-link - Expires the pending payment link with the payment provider and updates the status to Expired
+POST /booking/v1/blocks - Creates a block
+GET /booking/v1/blocks - Returns a list of blocks
+GET /booking/v1/blocks/$count - Returns number of blocks
+GET /booking/v1/blocks/{id} - Returns a specific block.
+DELETE /booking/v1/blocks/{id} - Delete a specific block
+PUT /booking/v1/block-actions/{id}/confirm - Confirm a block.
+PUT /booking/v1/block-actions/{id}/release - Release a block.
+PUT /booking/v1/block-actions/{id}/cancel - Cancel a block.
+PUT /booking/v1/block-actions/{id}/wash - Wash a block.
+PUT /booking/v1/block-actions/{id}/amend - Allow to modify a block
+POST /booking/v1/bookings - Creates a booking for one or more reservations.
+GET /booking/v1/bookings - Returns a list of all bookings, filtered by the specified parameters.
+POST /booking/v1/bookings/$force - Creates a booking for one or more reservations regardless of availability or restrictions.
+POST /booking/v1/bookings/{id}/reservations - Add one or multiple reservations to an existing booking.
+POST /booking/v1/bookings/{id}/reservations/$force - Add one or multiple reservations to an existing booking regardless of availability or restrictions.
+GET /booking/v1/bookings/{id} - Returns a specific booking.
+PATCH /booking/v1/bookings/{id} - Allows to modify certain booking properties
+POST /booking/v1/groups - Creates a group booking.
+GET /booking/v1/groups - Returns a list of all group bookings, filtered by the specified parameters.
+GET /booking/v1/groups/{id} - Returns a specific group booking.
+PATCH /booking/v1/groups/{id} - Allows to modify certain group booking properties
+DELETE /booking/v1/groups/{id} - Delete a certain group booking
+GET /booking/v1/groups/$count - Returns number of group bookings
+POST /booking/v1/groups/{id}/reservations - Add one or multiple reservations to an existing group booking using blocked inventory.
+GET /booking/v1/offers - Returns offers for one specific stay.
+GET /booking/v1/rate-plan-offers - Returns offers for a specific rate plan.
+GET /booking/v1/service-offers - Returns service offers for one specific stay.
+GET /booking/v1/offer-index - Returns offers with rates and availabilities for the specified range.
+POST /booking/v1/payment-accounts/by-terminal - Creates payment account by using the terminal
+POST /booking/v1/payment-accounts/by-link - Creates a link to a payment form that allows guests to complete the payment account
+POST /booking/v1/payment-accounts/by-authorization - Creates payment account based on an existing authorization created prior externally with the Payment Service Provider
+POST /booking/v1/payment-accounts/by-stored-payment-method - Creates payment account based on an existing authorization created prior externally with the Payment Service Provider
+GET /booking/v1/payment-accounts/{id} - Returns a single payment account by ID
+GET /booking/v1/payment-accounts - Returns a list of payment accounts based on the query parameters
+PUT /booking/v1/payment-account-actions/{paymentAccountId}/cancel - Disables the recurring payment account authorization with the payment provider and updates the status to Canceled
+PUT /booking/v1/payment-account-actions/{paymentAccountId}/expire-payment-link - Expires the pending payment link with the payment provider and updates the status to Expired
+GET /booking/v1/reservations - Returns a list of all reservations, filtered by the specified parameters.
+GET /booking/v1/reservations/$count - Returns the number of reservations fulfilling the criteria specified in the parameters.
+GET /booking/v1/reservations/{id} - Returns a specific reservation.
+PATCH /booking/v1/reservations/{id} - Allows to modify certain reservation properties
+GET /booking/v1/reservations/{id}/offers - Returns offers for one specific reservation.
+GET /booking/v1/reservations/{id}/service-offers - Returns service offers for one specific reservation.
+GET /booking/v1/reservations/{id}/services - Returns the services booked for a specific reservation.
+DELETE /booking/v1/reservations/{id}/services - Removes a service from a reservation.
+PUT /booking/v1/reservation-actions/{id}/assign-unit - Assign a unit to a reservation.
+PUT /booking/v1/reservation-actions/{id}/assign-unit/{unitId} - Assign a specific unit to a reservation.
+PUT /booking/v1/reservation-actions/{id}/unassign-units - Unassign units from a reservation.
+PUT /booking/v1/reservation-actions/{id}/checkin - Check-in of a reservation.
+PUT /booking/v1/reservation-actions/{id}/revert-checkin - Reverses the check-in of a reservation.
+PUT /booking/v1/reservation-actions/{id}/checkout - Check-out of a reservation.
+PUT /booking/v1/reservation-actions/{id}/cancel - Cancel a reservation.
+PUT /booking/v1/reservation-actions/{id}/noshow - Set a reservation to No-show.
+PUT /booking/v1/reservation-actions/{id}/amend - Allows you to amend the stay details of a reservation
+PUT /booking/v1/reservation-actions/{id}/amend/$force - Allows you to amend the stay details of a reservation regardless of availability or restrictions.
+PUT /booking/v1/reservation-actions/{id}/book-service - Book the service for a specific reservation.
+PUT /booking/v1/reservation-actions/{id}/book-service/$force - Book the service for a specific reservation regardless of availability.
+PUT /booking/v1/reservation-actions/{id}/remove-city-tax - Removes the city tax from a reservation.
+PUT /booking/v1/reservation-actions/{id}/add-city-tax - Adds the city tax to a reservation.
+PUT /booking/v1/reservation-actions/{id}/lock-unit - Lock unit assignment for a reservation.
+PUT /booking/v1/reservation-actions/{id}/unlock-unit - Unlock unit assignment for a reservation.
+GET /booking/v1/types/sources - Returns a list of supported sources.
+GET /booking/v1/types/{type}/allowed-values - Returns a list of values that a field of the specified type can take in the specified country.
+
+--- finance-v1.json ---
+GET /finance/v1/folios - Returns a list of all folios.
+POST /finance/v1/folios - Create additional folios for a reservation, or new external folios
+GET /finance/v1/folios/$count - Returns number of folios.
+GET /finance/v1/folios/{id} - Returns one folio.
+PATCH /finance/v1/folios/{id} - Allows to modify certain properties of a folio
+DELETE /finance/v1/folios/{id} - Deletes a folio.
+POST /finance/v1/folio-actions/{folioId}/charges - Adds and directly posts a charge to the folio.
+If there are any fees configured for the property, an additional charge for each configured fee will be added.
+POST /finance/v1/folio-actions/{folioId}/transitory-charges - Adds and directly posts a transitory charge to the folio.
+If there are any fees configured for the property, an additional charge for each configured fee will be added.
+POST /finance/v1/folio-actions/{folioId}/cancellation-fee - Adds and directly posts a cancellation fee to the folio.
+If there are any fees configured for the property, an additional charge for each configured fee will be added.
+If a routing instruction is defined for the cancellation fee service type, the fee will be moved to the destination folio.
+POST /finance/v1/folio-actions/{folioId}/no-show-fee - Adds and directly posts a no-show fee to the folio.
+If there are any fees configured for the property, an additional charge for each configured fee will be added.
+If a routing instruction is defined for the no-show fee service type, the fee will be moved to the destination folio.
+PUT /finance/v1/folio-actions/{folioId}/close - Closes a folio.
+PUT /finance/v1/folio-actions/{folioId}/reopen - Reopens a folio.
+PUT /finance/v1/folio-actions/{folioId}/move-charges - Move multiple charges, allowances and transitory charges from one folio to another.
+PUT /finance/v1/folio-actions/bulk-move - Move multiple charges from one folio to another. Multiple source folios and multiple target folios can be specified.
+PUT /finance/v1/folio-actions/{folioId}/move-all-charges - Move all charges and transitory charges from one folio to another.
+POST /finance/v1/folio-actions/{folioId}/charges/{chargeId}/allowances - Posts an allowance for a charge
+POST /finance/v1/folio-actions/{folioId}/allowances - Posts an allowance for a folio
+POST /finance/v1/folio-actions/{folioId}/bulk-allowances - Posts allowances for a folio
+PUT /finance/v1/folio-actions/{folioId}/post-charges - Posts all unposted charges for the whole length of stay.
+PUT /finance/v1/folio-actions/{folioId}/move-payments - Move multiple payments from one guest/booking folio to another.
+POST /finance/v1/folio-actions/{folioId}/correct - Corrects a folio by moving some charges.
+This operation creates a new folio with the charges from the request.
+The payment, equal to the sum of charges, is also split to this new folio so that both folios will have 0 balance.
+POST /finance/v1/folio-actions/{folioId}/charges/{chargeId}/split - Splits a charge into two using the percent or amount provided
+Creates an allowance and two new charges.
+POST /finance/v1/folio-actions/{folioId}/payments/{paymentId}/split - Splits a payment into two using the percent or amount provided
+Creates a refund and two new payments.
+GET /finance/v1/folios/{folioId}/payments - Get a list of payments.
+POST /finance/v1/folios/{folioId}/payments - Trigger a custom payment for the folio.
+GET /finance/v1/folios/{folioId}/payments/{paymentId} - Get a payment by ID.
+POST /finance/v1/folios/{folioId}/payments/by-terminal - Trigger a payment on a card terminal for the folio.
+POST /finance/v1/folios/{folioId}/payments/by-authorization - Captures a specific amount from a pre-authorization and posts it to the folio.
+POST /finance/v1/folios/{folioId}/payments/by-payment-account - Trigger a payment using the payment account stored on the reservation or booking.
+POST /finance/v1/folios/{folioId}/payments/by-link - Creates a link to a payment form where guests can pay.
+PUT /finance/v1/folios/{folioId}/payments/{paymentId}/cancel - Cancels a pending payment link.
+GET /finance/v1/folios/{folioId}/refunds - Get a list of refunds.
+POST /finance/v1/folios/{folioId}/refunds - Trigger a refund for the folio.
+GET /finance/v1/folios/{folioId}/refunds/{refundId} - Get a refund by ID.
+POST /finance/v1/folios/{folioId}/payments/{paymentId}/refunds - Trigger a refund for a specific payment.
+GET /finance/v1/invoices/preview-pdf - Gets a preview invoice PDF for one specific folio.
+GET /finance/v1/invoices/preview - Gets an invoice preview for one specific folio.
+GET /finance/v1/invoices - Gets the list of all invoices (the metadata only, not the files).
+POST /finance/v1/invoices - Creates an invoice for one specific folio.
+GET /finance/v1/invoices/{id}/pdf - Gets an invoice PDF file.
+GET /finance/v1/invoices/{id} - Gets invoice data.
+PUT /finance/v1/invoice-actions/{id}/pay - Marks an invoice as paid.
+PUT /finance/v1/invoice-actions/{id}/cancel - Cancels an invoice
+POST /finance/v1/accounts/aggregate-pairs-daily - Aggregates transactions pairs by date (business day) for all accounts and a given period.
+POST /finance/v1/accounts/aggregate-daily - Aggregates transactions by date (business day) for all accounts and a given period.
+POST /finance/v1/accounts/aggregate - Aggregates transactions by timestamp for all accounts and a given period.
+POST /finance/v1/accounts/export - Returns transactions filtered by timestamp for a property for a given period.
+POST /finance/v1/accounts/export-daily - Returns transactions filtered by date (business day) for a property for a given period.
+POST /finance/v1/accounts/export-gross-daily - Returns gross transactions filtered by date (business day) for a property for a given period.
+GET /finance/v1/accounts/schema - Returns the chart of accounts of the subledger.
+GET /finance/v1/global-accounts - Returns a list of global accounts.
+GET /finance/v1/guest-accounts - Returns a list of guest accounts.
+GET /finance/v1/external-accounts - Returns a list of external accounts.
+GET /finance/v1/accounts/{number} - Returns one account.
+GET /finance/v1/accounts/child-accounts - Returns a list of child accounts for a specified parent account.
+GET /finance/v1/types/currencies - Returns a list of all currencies.
+GET /finance/v1/types/payment-methods - Returns a list of all supported payment methods.
+GET /finance/v1/types/service-types - Returns a list of all supported service types.
+GET /finance/v1/types/vat - Returns a list of all VAT types.
+
+--- inventory-v1.json ---
+GET /inventory/v1/properties - Get a properties list
+POST /inventory/v1/properties - Creates a property
+GET /inventory/v1/properties/$count - Return total count of properties
+GET /inventory/v1/properties/{id} - Get a property
+PATCH /inventory/v1/properties/{id} - Allows to modify property
+DELETE /inventory/v1/properties/{id} - Deletes a property
+POST /inventory/v1/property-actions/{id}/clone - Clones a property
+PUT /inventory/v1/property-actions/{id}/archive - Archive a property
+PUT /inventory/v1/property-actions/{id}/set-live - Move property to live
+PUT /inventory/v1/property-actions/{id}/reset - Reset a test property and delete all transactional data
+GET /inventory/v1/types/countries - Returns a list of supported countries.
+PATCH /inventory/v1/units/{id} - Allows to patch unit
+GET /inventory/v1/units/{id} - Get a unit
+DELETE /inventory/v1/units/{id} - Delete a unit
+PATCH /inventory/v1/units - Allows to patch one or more units
+GET /inventory/v1/units - Get a units list
+POST /inventory/v1/units - Create a unit
+GET /inventory/v1/units/$count - Returns number of units
+POST /inventory/v1/units/bulk - Create multiple units
+PUT /inventory/v1/unit-actions/{id}/archive - Archive a unit
+GET /inventory/v1/unit-attributes/{id} - Get unit attribute by id
+PATCH /inventory/v1/unit-attributes/{id} - Allows to modify unit attribute
+DELETE /inventory/v1/unit-attributes/{id} - Deletes unit attribute
+GET /inventory/v1/unit-attributes - Get unit attribute list
+POST /inventory/v1/unit-attributes - Create a unit attribute
+POST /inventory/v1/unit-groups - Create a unit group
+GET /inventory/v1/unit-groups - Get all unit groups, or all unit groups for a property
+GET /inventory/v1/unit-groups/$count - Returns number of unit groups
+GET /inventory/v1/unit-groups/{id} - Get a unit group
+PUT /inventory/v1/unit-groups/{id} - Replace a unit group
+DELETE /inventory/v1/unit-groups/{id} - Delete a unit group
+
+--- operations-v1.json ---
+GET /operations/v1/maintenances - Get list of maintenances
+POST /operations/v1/maintenances - Create a new maintenance window
+GET /operations/v1/maintenances/$count - Returns number of maintenances
+POST /operations/v1/maintenances/bulk - Create multiple maintenances
+PATCH /operations/v1/maintenances/{id} - Modify a maintenance
+DELETE /operations/v1/maintenances/{id} - Delete a maintenance
+GET /operations/v1/maintenances/{id} - Get a specific maintenance
+PUT /operations/v1/night-audit - Performs the night audit for one property.
+PUT /operations/v1/units-condition - Change the condition of a unit
+
+--- rateplan-v1.json ---
+GET /settings/v1/age-categories/{id} - Get an age category
+PATCH /settings/v1/age-categories/{id} - Allows to modify properties of an age category
+DELETE /settings/v1/age-categories/{id} - Delete an age category
+POST /settings/v1/age-categories - Create an age category
+GET /settings/v1/age-categories - Get an age category list
+POST /rateplan/v1/cancellation-policies - Create a cancellation policy.
+GET /rateplan/v1/cancellation-policies - Get all cancellation policies.
+GET /rateplan/v1/cancellation-policies/{id} - Get a specific cancellation policy.
+PATCH /rateplan/v1/cancellation-policies/{id} - Allows to modify properties of a cancellation policy
+DELETE /rateplan/v1/cancellation-policies/{id} - Delete a cancellation policy
+POST /rateplan/v1/companies - Create a company
+GET /rateplan/v1/companies - Get a list of companies
+GET /rateplan/v1/companies/{id} - Get a company
+PATCH /rateplan/v1/companies/{id} - Modify a company
+DELETE /rateplan/v1/companies/{id} - Delete a company
+GET /rateplan/v1/corporate-codes/codes - Returns a list of corporate codes.
+POST /rateplan/v1/no-show-policies - Create a no-show policy.
+GET /rateplan/v1/no-show-policies - Get all no-show policies.
+GET /rateplan/v1/no-show-policies/{id} - Get a specific no-show policy.
+PATCH /rateplan/v1/no-show-policies/{id} - Allows to modify properties of a no-show policy
+DELETE /rateplan/v1/no-show-policies/{id} - Delete a no-show policy
+GET /rateplan/v1/promo-codes/codes - Returns a list of promo codes.
+GET /rateplan/v1/rate-plans/{id}/rates - Returns a list of rates.
+PUT /rateplan/v1/rate-plans/{id}/rates - Initializes and changes the rates for the rate plan.
+PATCH /rateplan/v1/rate-plans/{id}/rates - Allows to patch multiple rates of a single rate plan.
+DELETE /rateplan/v1/rate-plans/{id}/rates - Deletes the rates for the rate plan
+GET /rateplan/v1/rate-plans/{id}/rates/$count - Returns the number of rates for a specific rate plan within the specifed time range.
+PATCH /rateplan/v1/rates - Allows to patch the rates of multiple rate plans.
+GET /rateplan/v1/rate-plans - Get a rate plan list
+POST /rateplan/v1/rate-plans - Create a rate plan
+PATCH /rateplan/v1/rate-plans - Allows to patch one or more rate plans
+DELETE /rateplan/v1/rate-plans - Delete multiple rate plans
+GET /rateplan/v1/rate-plans/$count - Returns number of rate plans
+GET /rateplan/v1/rate-plans/{id} - Get a rate plan
+PUT /rateplan/v1/rate-plans/{id} - Replace a rate plan
+DELETE /rateplan/v1/rate-plans/{id} - Delete a rate plan
+PUT /rateplan/v1/rate-plan-actions/{id}/archive - Archive a rate plan
+POST /rateplan/v1/services - Create a service.
+GET /rateplan/v1/services - Get all services.
+PATCH /rateplan/v1/services/{id} - Modify a service.
+GET /rateplan/v1/services/{id} - Get a specific service.
+DELETE /rateplan/v1/services/{id} - Delete a service
+GET /rateplan/v1/services/$count - Returns number of services.
+
+--- settings-v1.json ---
+GET /settings/v1/capture-policies - Get all capture policies.
+GET /settings/v1/capture-policies/{id} - Get a specific capture policy.
+PATCH /settings/v1/capture-policies/{id} - Allows to modify properties of a capture policy.
+POST /settings/v1/city-tax - Create a city tax.
+GET /settings/v1/city-tax - Get all city taxes.
+GET /settings/v1/city-tax/{id} - Get a specific city tax.
+PATCH /settings/v1/city-tax/{id} - Allows to modify city tax
+DELETE /settings/v1/city-tax/{id} - Delete a city tax
+GET /settings/v1/sub-accounts - Returns a list of all sub-accounts.
+POST /settings/v1/sub-accounts - Create a sub-account.
+GET /settings/v1/sub-accounts/$count - Returns number of sub-accounts.
+GET /settings/v1/sub-accounts/{id} - Returns one sub-account.
+PATCH /settings/v1/sub-accounts/{id} - Allows to modify the name of the sub-account.
+DELETE /settings/v1/sub-accounts/{id} - Delete a custom sub-account
+GET /settings/v1/features/{propertyId} - Get feature settings for a property.
+PATCH /settings/v1/features/{propertyId} - Allows to modify feature settings
+GET /settings/v1/invoice-address - Get invoice addresses
+PUT /settings/v1/invoice-address - Create or update invoice addresses for one or more properties.
+PATCH /settings/v1/invoice-address - Change fields in the invoice address of one or more properties.
+GET /settings/v1/languages - Get the language settings for the account
+PUT /settings/v1/languages - Replaces the language settings for the account
+GET /settings/v1/market-segments/{id} - Get a market segment.
+PATCH /settings/v1/market-segments/{id} - Allows to modify market segment.
+DELETE /settings/v1/market-segments/{id} - Delete a market segment.
+GET /settings/v1/market-segments - Returns a list of all market segments, filtered by the specified parameters.
+POST /settings/v1/market-segments - Create a market segment
+GET /settings/v1/market-segments/$count - Returns number of market segments.
+GET /settings/v1/properties/{id} - Get property settings
+GET /settings/v1/properties/{propertyId}/time-slice-definitions/{id} - Get a specific time slice definition
+PATCH /settings/v1/properties/{propertyId}/time-slice-definitions/{id} - Modifies a specific time slice definition for the property
+DELETE /settings/v1/properties/{propertyId}/time-slice-definitions/{id} - Delete a certain time slice definition
+GET /settings/v1/properties/{propertyId}/time-slice-definitions - Get time slice definitions
+POST /settings/v1/properties/{propertyId}/time-slice-definitions - Creates a time slice definition

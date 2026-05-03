@@ -1,0 +1,19 @@
+{
+  "name": "trigger-orchestrator",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "trigger.dev dev --env-file ../.env"
+  },
+  "dependencies": {
+    "@trigger.dev/sdk": "4.4.4",
+    "node-fetch": "^3.3.2",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/node-fetch": "^2.6.13",
+    "trigger.dev": "^3.3.17",
+    "typescript": "^5.0.0"
+  }
+}

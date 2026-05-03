@@ -1,0 +1,1568 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "apaleo Availability API",
+    "description": "Control over availability",
+    "version": "v1"
+  },
+  "paths": {
+    "/availability/v1/units": {
+      "get": {
+        "tags": [
+          "Availability"
+        ],
+        "summary": "Get a list of all available units in a property",
+        "description": "Get the list of available units for a specific property and time period.<br>You must have this scope: 'availability.read'.",
+        "operationId": "AvailabilityUnitsGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyId",
+            "description": "The property id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "unitGroupId",
+            "description": "The unit group id",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "description": "The from date and time<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+            "required": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "description": "The to date and time<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+            "required": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "in": "query",
+            "name": "includeOutOfService",
+            "description": "Should units that are set OutOfService in the defined time period be returned as available.",
+            "type": "boolean"
+          },
+          {
+            "in": "query",
+            "name": "unitCondition",
+            "description": "The unit condition",
+            "type": "string",
+            "enum": [
+              "Clean",
+              "CleanToBeInspected",
+              "Dirty"
+            ]
+          },
+          {
+            "in": "query",
+            "name": "unitAttributeIds",
+            "description": "Return units with the specific unit attributes",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageNumber",
+            "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content.",
+            "type": "integer",
+            "default": 1
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "description": "Items per page. Default: 500. Maximum: 500.",
+            "type": "integer",
+            "default": 500
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Return all available units.",
+            "schema": {
+              "$ref": "#/definitions/AvailableUnitListModel"
+            }
+          },
+          "204": {
+            "description": "There are no available units matching your criteria."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "availability.read",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/availability/v1/unit-groups": {
+      "get": {
+        "tags": [
+          "Availability"
+        ],
+        "summary": "Get a list of all available unit groups in a property",
+        "description": "Get the list of available unit groups for a specific property and time period.<br>You must have this scope: 'availability.read'.",
+        "operationId": "AvailabilityUnit-groupsGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyId",
+            "description": "The property id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "description": "First day of the requested time period. The given day will be included in the response.",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "description": "Last day of the requested time period. The given day will be included in the response.",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "in": "query",
+            "name": "timeSliceTemplate",
+            "description": "The time slice template, defaults to 'over night'",
+            "type": "string",
+            "enum": [
+              "DayUse",
+              "OverNight"
+            ]
+          },
+          {
+            "in": "query",
+            "name": "unitGroupTypes",
+            "description": "Filter result by requested unit group types",
+            "type": "array",
+            "items": {
+              "enum": [
+                "BedRoom",
+                "MeetingRoom",
+                "EventSpace",
+                "ParkingLot",
+                "Other"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "timeSliceDefinitionIds",
+            "description": "The time slice definition ids",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "unitGroupIds",
+            "description": "The unit group ids",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "adults",
+            "description": "The number of adults you want availability for, defaults to 1",
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "in": "query",
+            "name": "childrenAges",
+            "description": "The ages of the children you want availability for",
+            "type": "array",
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "onlySellable",
+            "description": "When set to 'true', only the unit groups sold by the specified time slice template and time slice definition ids are returned,\r\notherwise all unit groups are returned",
+            "type": "boolean"
+          },
+          {
+            "in": "query",
+            "name": "pageNumber",
+            "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content.",
+            "type": "integer",
+            "default": 1
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "description": "Items per page. Default: 500. Maximum: 500.",
+            "type": "integer",
+            "default": 500
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Return all available unit groups.",
+            "schema": {
+              "$ref": "#/definitions/AvailableUnitGroupListModel"
+            }
+          },
+          "204": {
+            "description": "There are no available unit groups matching your criteria."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "availability.read",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/availability/v1/unit-groups/{id}": {
+      "patch": {
+        "tags": [
+          "Availability"
+        ],
+        "summary": "Allows to modify the unit group availability",
+        "description": "You can replace AllowedOverbooking for a unit group<br>You must have this scope: 'availability.manage'.",
+        "operationId": "AvailabilityUnit-groupsByIdPatch",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Id of the unit group to be modified.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "description": "First day of the time period from which availability will be modified",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "description": "Last day of the time period until which availability will be modified",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "in": "query",
+            "name": "timeSliceTemplate",
+            "description": "The time slice template",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "DayUse",
+              "OverNight"
+            ]
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Define the list of operations to be applied to the resource. Learn more about JSON Patch here: http://jsonpatch.com/.",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Operation"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "availability.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/availability/v1/services": {
+      "get": {
+        "tags": [
+          "Availability"
+        ],
+        "summary": "Get a list of all available services in a property",
+        "description": "Get the list of available services for a specific property and time period.<br>You must have this scope: 'availability.read'.",
+        "operationId": "AvailabilityServicesGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyId",
+            "description": "The property id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "description": "First day of the requested time period. The given day will be included in the response.",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "description": "Last day of the requested time period. The given day will be included in the response.",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "in": "query",
+            "name": "timeSliceTemplate",
+            "description": "The time slice template, defaults to 'over night'",
+            "type": "string",
+            "enum": [
+              "DayUse",
+              "OverNight"
+            ]
+          },
+          {
+            "in": "query",
+            "name": "timeSliceDefinitionIds",
+            "description": "The time slice definition ids",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "channelCodes",
+            "description": "The channel code used to filter the services",
+            "type": "array",
+            "items": {
+              "enum": [
+                "Direct",
+                "BookingCom",
+                "Ibe",
+                "ChannelManager",
+                "Expedia",
+                "Homelike",
+                "Hrs",
+                "AltoVita",
+                "DesVu"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageNumber",
+            "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content.",
+            "type": "integer",
+            "default": 1
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "description": "Items per page. Default: 500. Maximum: 500.",
+            "type": "integer",
+            "default": 500
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Return all available services.",
+            "schema": {
+              "$ref": "#/definitions/AvailableServiceListModel"
+            }
+          },
+          "204": {
+            "description": "There are no available services matching your criteria."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "availability.read",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/availability/v1/properties/{id}": {
+      "patch": {
+        "tags": [
+          "Availability"
+        ],
+        "summary": "Allows to modify availability of a given property.",
+        "description": "You can replace HouseOverbookingLimit on the property-level.<br>You must have this scope: 'availability.manage'.",
+        "operationId": "AvailabilityPropertiesByIdPatch",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The ID of the property to be updated.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "description": "The first day of the time period from which availability will be modified.",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "description": "The last day of the time period until which availability will be modified.",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "in": "query",
+            "name": "timeSliceTemplate",
+            "description": "The time slice template.",
+            "required": true,
+            "type": "string",
+            "default": "OverNight",
+            "enum": [
+              "DayUse",
+              "OverNight"
+            ]
+          },
+          {
+            "in": "query",
+            "name": "unitGroupType",
+            "description": "The unit group type.",
+            "required": true,
+            "type": "string",
+            "default": "BedRoom",
+            "enum": [
+              "BedRoom",
+              "MeetingRoom",
+              "EventSpace",
+              "ParkingLot",
+              "Other"
+            ]
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Operation"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "availability.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "Availability"
+        ],
+        "summary": "Get house-level overbooking for a given property.",
+        "description": "<br>You must have this scope: 'availability.read'.",
+        "operationId": "AvailabilityPropertiesByIdGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The ID of the property.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "description": "The first day of the time period from which availability will be modified.",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "description": "The last day of the time period until which availability will be modified.",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "in": "query",
+            "name": "timeSliceTemplate",
+            "description": "The time slice template.",
+            "required": true,
+            "type": "string",
+            "default": "OverNight",
+            "enum": [
+              "DayUse",
+              "OverNight"
+            ]
+          },
+          {
+            "in": "query",
+            "name": "unitGroupType",
+            "description": "The unit group type.",
+            "required": true,
+            "type": "string",
+            "default": "BedRoom",
+            "enum": [
+              "BedRoom",
+              "MeetingRoom",
+              "EventSpace",
+              "ParkingLot",
+              "Other"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/HouseOverbookingListModel"
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "availability.read",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/availability/v1/reservations/{id}/units": {
+      "get": {
+        "tags": [
+          "ReservationAvailability"
+        ],
+        "summary": "Get a list of all available units for a reservation",
+        "description": "Get the list of available units for a specific reservation and time period.<br>You must have at least one of these scopes: 'availability.read, reservations.manage'.",
+        "operationId": "AvailabilityReservationsByIdUnitsGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The id of the reservation",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "unitGroupId",
+            "description": "The unit group id",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "description": "The from date and time<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "description": "The to date and time<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "in": "query",
+            "name": "includeOutOfService",
+            "description": "Should units that are set OutOfService in the defined time period be returned as available.",
+            "type": "boolean"
+          },
+          {
+            "in": "query",
+            "name": "unitCondition",
+            "description": "The unit condition",
+            "type": "string",
+            "enum": [
+              "Clean",
+              "CleanToBeInspected",
+              "Dirty"
+            ]
+          },
+          {
+            "in": "query",
+            "name": "unitAttributeIds",
+            "description": "Return units with the specific unit attributes",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageNumber",
+            "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content.",
+            "type": "integer",
+            "default": 1
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "description": "Items per page. Default: 500. Maximum: 500.",
+            "type": "integer",
+            "default": 500
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Return all available units for the reservation.",
+            "schema": {
+              "$ref": "#/definitions/AvailableUnitListModel"
+            }
+          },
+          "204": {
+            "description": "There are no available units matching your criteria."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "availability.read",
+              "reservations.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "AvailableServiceListModel": {
+      "required": [
+        "count",
+        "timeSlices"
+      ],
+      "type": "object",
+      "properties": {
+        "timeSlices": {
+          "description": "List of time slices",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ServiceAvailabilityTimeSliceItemModel"
+          }
+        },
+        "count": {
+          "format": "int64",
+          "description": "Total count of items",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"timeSlices\": [\n    {\n      \"from\": \"2026-04-09T17:00:00+02:00\",\n      \"to\": \"2026-04-10T11:00:00+02:00\",\n      \"services\": [\n        {\n          \"service\": {\n            \"id\": \"MUC-YOGA\",\n            \"code\": \"YOGA\",\n            \"name\": \"Sun Salutation\",\n            \"description\": \"Start the day with a private Yoga session with one of our certified trainers.\"\n          },\n          \"quantity\": 8,\n          \"soldCount\": 5,\n          \"availableCount\": 3,\n          \"serviceDate\": \"2026-04-09\",\n          \"block\": {\n            \"definite\": 1,\n            \"tentative\": 4,\n            \"picked\": 2,\n            \"remaining\": 3\n          }\n        }\n      ]\n    },\n    {\n      \"from\": \"2026-04-10T11:00:00+02:00\",\n      \"to\": \"2026-04-11T11:00:00+02:00\",\n      \"services\": [\n        {\n          \"service\": {\n            \"id\": \"MUC-BRKF\",\n            \"code\": \"BRKF\",\n            \"name\": \"Breakfast\",\n            \"description\": \"Best breakfast on this side of the Weißwurstäquator.\"\n          },\n          \"quantity\": 11,\n          \"soldCount\": 4,\n          \"availableCount\": 7,\n          \"serviceDate\": \"2026-04-11\",\n          \"block\": {\n            \"definite\": 4,\n            \"tentative\": 1,\n            \"picked\": 3,\n            \"remaining\": 2\n          }\n        }\n      ]\n    }\n  ],\n  \"count\": 2\n}"
+    },
+    "AvailableUnitGroupListModel": {
+      "required": [
+        "count",
+        "timeSlices"
+      ],
+      "type": "object",
+      "properties": {
+        "timeSlices": {
+          "description": "List of time slices",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/UnitGroupAvailabilityTimeSliceItemModel"
+          }
+        },
+        "count": {
+          "format": "int64",
+          "description": "Total count of items",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"timeSlices\": [\n    {\n      \"from\": \"2026-04-09T17:00:00+02:00\",\n      \"to\": \"2026-04-10T11:00:00+02:00\",\n      \"property\": {\n        \"physicalCount\": 30,\n        \"houseCount\": 26,\n        \"soldCount\": 13,\n        \"occupancy\": 50.0,\n        \"sellableCount\": 9,\n        \"allowedOverbookingCount\": 1,\n        \"houseOverbookingLimit\": 2,\n        \"maintenance\": {\n          \"outOfService\": 2,\n          \"outOfOrder\": 4,\n          \"outOfInventory\": 4\n        },\n        \"block\": {\n          \"definite\": 1,\n          \"tentative\": 1,\n          \"picked\": 3,\n          \"remaining\": 1\n        }\n      },\n      \"unitGroups\": [\n        {\n          \"unitGroup\": {\n            \"id\": \"MUC-SGL\",\n            \"code\": \"SGL\",\n            \"name\": \"Single\",\n            \"description\": \"Single\",\n            \"type\": \"BedRoom\"\n          },\n          \"physicalCount\": 10,\n          \"houseCount\": 8,\n          \"soldCount\": 3,\n          \"occupancy\": 37.5,\n          \"availableCount\": 0,\n          \"sellableCount\": 3,\n          \"allowedOverbookingCount\": 0,\n          \"maintenance\": {\n            \"outOfService\": 1,\n            \"outOfOrder\": 2,\n            \"outOfInventory\": 2\n          },\n          \"block\": {\n            \"definite\": 2,\n            \"tentative\": 5,\n            \"picked\": 1,\n            \"remaining\": 2\n          }\n        },\n        {\n          \"unitGroup\": {\n            \"id\": \"MUC-DBL\",\n            \"code\": \"DBL\",\n            \"name\": \"Double\",\n            \"description\": \"Double\",\n            \"type\": \"BedRoom\"\n          },\n          \"physicalCount\": 20,\n          \"houseCount\": 18,\n          \"soldCount\": 10,\n          \"occupancy\": 55.55,\n          \"availableCount\": 0,\n          \"sellableCount\": 6,\n          \"allowedOverbookingCount\": 1,\n          \"maintenance\": {\n            \"outOfService\": 1,\n            \"outOfOrder\": 2,\n            \"outOfInventory\": 2\n          },\n          \"block\": {\n            \"definite\": 6,\n            \"tentative\": 1,\n            \"picked\": 3,\n            \"remaining\": 2\n          }\n        }\n      ]\n    }\n  ],\n  \"count\": 1\n}"
+    },
+    "AvailableUnitItemModel": {
+      "required": [
+        "description",
+        "id",
+        "maxPersons",
+        "name",
+        "property",
+        "status"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The unit id",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name for the unit",
+          "minLength": 1,
+          "type": "string"
+        },
+        "description": {
+          "description": "The description for the unit",
+          "minLength": 1,
+          "type": "string"
+        },
+        "property": {
+          "$ref": "#/definitions/EmbeddedPropertyModel"
+        },
+        "unitGroup": {
+          "$ref": "#/definitions/EmbeddedUnitGroupModel"
+        },
+        "status": {
+          "$ref": "#/definitions/AvailableUnitItemStatusModel"
+        },
+        "maxPersons": {
+          "format": "int32",
+          "description": "Maximum number of persons for the unit",
+          "type": "integer"
+        },
+        "attributes": {
+          "description": "Collection of user defined attributes of unit",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/UnitAttributeModel"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "AvailableUnitItemStatusModel": {
+      "required": [
+        "condition",
+        "isOccupied"
+      ],
+      "type": "object",
+      "properties": {
+        "isOccupied": {
+          "type": "boolean"
+        },
+        "condition": {
+          "enum": [
+            "Clean",
+            "CleanToBeInspected",
+            "Dirty"
+          ],
+          "type": "string"
+        },
+        "maintenanceType": {
+          "enum": [
+            "OutOfService",
+            "OutOfOrder",
+            "OutOfInventory"
+          ],
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AvailableUnitListModel": {
+      "required": [
+        "count",
+        "units"
+      ],
+      "type": "object",
+      "properties": {
+        "units": {
+          "description": "List of units",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AvailableUnitItemModel"
+          }
+        },
+        "count": {
+          "format": "int64",
+          "description": "Total count of items",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"units\": [\n    {\n      \"id\": \"MUC-MTA\",\n      \"name\": \"A.101\",\n      \"description\": \"Single room\",\n      \"property\": {\n        \"id\": \"MUC\",\n        \"code\": \"MUC\",\n        \"name\": \"Demo Hotel Munich\",\n        \"description\": \"This is the demo hotel Munich\"\n      },\n      \"unitGroup\": {\n        \"id\": \"MUC-SGL\",\n        \"code\": \"SGL\",\n        \"name\": \"Single\",\n        \"description\": \"Single\",\n        \"type\": \"BedRoom\"\n      },\n      \"status\": {\n        \"isOccupied\": true,\n        \"condition\": \"Dirty\",\n        \"maintenanceType\": \"OutOfService\"\n      },\n      \"maxPersons\": 1,\n      \"attributes\": [\n        {\n          \"id\": \"KQOSXHLS\",\n          \"name\": \"Floor 1\",\n          \"description\": \"Floor number\"\n        },\n        {\n          \"id\": \"ADVFSSUL\",\n          \"name\": \"Street view\",\n          \"description\": \"View from the room\"\n        }\n      ]\n    },\n    {\n      \"id\": \"MUC-JQI\",\n      \"name\": \"A.102\",\n      \"description\": \"Double room\",\n      \"property\": {\n        \"id\": \"MUC\",\n        \"code\": \"MUC\",\n        \"name\": \"Demo Hotel Munich\",\n        \"description\": \"This is the demo hotel Munich\"\n      },\n      \"unitGroup\": {\n        \"id\": \"MUC-DBL\",\n        \"code\": \"DBL\",\n        \"name\": \"Double\",\n        \"description\": \"Double\",\n        \"type\": \"BedRoom\"\n      },\n      \"status\": {\n        \"isOccupied\": false,\n        \"condition\": \"Clean\"\n      },\n      \"maxPersons\": 2,\n      \"attributes\": [\n        {\n          \"id\": \"KQOSXHLS\",\n          \"name\": \"Floor 1\",\n          \"description\": \"Floor number\"\n        }\n      ]\n    }\n  ],\n  \"count\": 2\n}"
+    },
+    "BlockServicesModel": {
+      "required": [
+        "definite",
+        "picked",
+        "remaining",
+        "tentative"
+      ],
+      "type": "object",
+      "properties": {
+        "definite": {
+          "format": "int32",
+          "description": "The number of services which are definitely blocked",
+          "type": "integer"
+        },
+        "tentative": {
+          "format": "int32",
+          "description": "The number of services which are tentatively blocked",
+          "type": "integer"
+        },
+        "picked": {
+          "format": "int32",
+          "description": "The number of services which are picked from blocked",
+          "type": "integer"
+        },
+        "remaining": {
+          "format": "int32",
+          "description": "The number of services which are not yet picked",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "BlockUnitsModel": {
+      "required": [
+        "definite",
+        "picked",
+        "remaining",
+        "tentative"
+      ],
+      "type": "object",
+      "properties": {
+        "definite": {
+          "format": "int32",
+          "description": "The number of units which are definitely blocked",
+          "type": "integer"
+        },
+        "tentative": {
+          "format": "int32",
+          "description": "The number of units which are tentatively blocked",
+          "type": "integer"
+        },
+        "picked": {
+          "format": "int32",
+          "description": "The number of units which are picked from blocked",
+          "type": "integer"
+        },
+        "remaining": {
+          "format": "int32",
+          "description": "The number of units which are not yet picked",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "EmbeddedPropertyModel": {
+      "required": [
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The property id",
+          "type": "string"
+        },
+        "code": {
+          "description": "The code for the property that can be shown in reports and table views",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name for the property",
+          "type": "string"
+        },
+        "description": {
+          "description": "The description for the property",
+          "type": "string",
+          "readOnly": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "EmbeddedServiceModel": {
+      "required": [
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The service id",
+          "type": "string"
+        },
+        "code": {
+          "description": "The code for the service",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name for the service",
+          "type": "string"
+        },
+        "description": {
+          "description": "The description for the service",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "EmbeddedUnitGroupModel": {
+      "required": [
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The unit group id",
+          "type": "string"
+        },
+        "code": {
+          "description": "The code for the unit group that can be shown in reports and table views",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name for the unit group",
+          "type": "string"
+        },
+        "description": {
+          "description": "The description for the unit group",
+          "type": "string"
+        },
+        "type": {
+          "description": "The unit group type",
+          "enum": [
+            "BedRoom",
+            "MeetingRoom",
+            "EventSpace",
+            "ParkingLot",
+            "Other"
+          ],
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "HouseOverbookingListModel": {
+      "required": [
+        "count",
+        "timeSlices"
+      ],
+      "type": "object",
+      "properties": {
+        "timeSlices": {
+          "description": "A list of time slices where house-level overbooking is applied",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HouseOverbookingTimeSliceModel"
+          }
+        },
+        "count": {
+          "format": "int64",
+          "description": "Total count of items",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"timeSlices\": [\n    {\n      \"from\": \"2025-01-01T00:00:00Z\",\n      \"to\": \"2025-01-02T00:00:00Z\",\n      \"houseOverbookingLimit\": 5\n    },\n    {\n      \"from\": \"2025-01-04T00:00:00Z\",\n      \"to\": \"2025-01-05T00:00:00Z\",\n      \"houseOverbookingLimit\": 5\n    }\n  ],\n  \"count\": 2\n}"
+    },
+    "HouseOverbookingTimeSliceModel": {
+      "required": [
+        "from",
+        "houseOverbookingLimit",
+        "to"
+      ],
+      "type": "object",
+      "properties": {
+        "from": {
+          "format": "date-time",
+          "description": "The time the slice starts.<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "to": {
+          "format": "date-time",
+          "description": "The time the slice ends.<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "houseOverbookingLimit": {
+          "format": "int32",
+          "description": "The overbooking limit applied.",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MaintenanceModel": {
+      "required": [
+        "outOfInventory",
+        "outOfOrder",
+        "outOfService"
+      ],
+      "type": "object",
+      "properties": {
+        "outOfService": {
+          "format": "int32",
+          "description": "The number of units which are out of service",
+          "type": "integer"
+        },
+        "outOfOrder": {
+          "format": "int32",
+          "description": "The number of units which are out of order",
+          "type": "integer"
+        },
+        "outOfInventory": {
+          "format": "int32",
+          "description": "The number of units which are out of inventory",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MessageItemCollection": {
+      "type": "object",
+      "properties": {
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "Operation": {
+      "type": "object",
+      "properties": {
+        "value": { },
+        "path": {
+          "type": "string"
+        },
+        "op": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PropertyAvailabilityModel": {
+      "required": [
+        "allowedOverbookingCount",
+        "block",
+        "houseCount",
+        "maintenance",
+        "occupancy",
+        "physicalCount",
+        "sellableCount",
+        "soldCount"
+      ],
+      "type": "object",
+      "properties": {
+        "physicalCount": {
+          "format": "int32",
+          "description": "The number of units physically existing on the property",
+          "type": "integer"
+        },
+        "houseCount": {
+          "format": "int32",
+          "description": "The number of units physically existing excluding the ones which are out of inventory",
+          "type": "integer"
+        },
+        "soldCount": {
+          "format": "int32",
+          "description": "The number of sold units including units picked up from blocks",
+          "type": "integer"
+        },
+        "occupancy": {
+          "format": "double",
+          "description": "The percent value indicating the occupancy",
+          "type": "number"
+        },
+        "sellableCount": {
+          "format": "int32",
+          "description": "The number of units available for selling. This is the house count excluding the out of order and the already sold units.\r\nAny defined overbooking limits are also already considered",
+          "type": "integer"
+        },
+        "allowedOverbookingCount": {
+          "format": "int32",
+          "description": "The number of units which are allowed for overbooking",
+          "type": "integer"
+        },
+        "houseOverbookingLimit": {
+          "format": "int32",
+          "description": "The overbooking limit set on the property level.",
+          "type": "integer"
+        },
+        "maintenance": {
+          "$ref": "#/definitions/MaintenanceModel"
+        },
+        "block": {
+          "$ref": "#/definitions/BlockUnitsModel"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ServiceAvailabilityItemModel": {
+      "required": [
+        "availableCount",
+        "block",
+        "quantity",
+        "service",
+        "serviceDate",
+        "soldCount"
+      ],
+      "type": "object",
+      "properties": {
+        "service": {
+          "$ref": "#/definitions/EmbeddedServiceModel"
+        },
+        "quantity": {
+          "format": "int32",
+          "description": "The total number of services available.",
+          "type": "integer"
+        },
+        "soldCount": {
+          "format": "int32",
+          "description": "The number of sold services including included services picked up from blocks",
+          "type": "integer"
+        },
+        "availableCount": {
+          "format": "int32",
+          "description": "The number of services still available. This is the total quantity excluding the already sold services.",
+          "type": "integer"
+        },
+        "serviceDate": {
+          "format": "date",
+          "description": "The date this service is delivered",
+          "type": "string",
+          "example": "2020-10-10"
+        },
+        "block": {
+          "$ref": "#/definitions/BlockServicesModel"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ServiceAvailabilityTimeSliceItemModel": {
+      "required": [
+        "from",
+        "services",
+        "to"
+      ],
+      "type": "object",
+      "properties": {
+        "from": {
+          "format": "date-time",
+          "description": "Date and time the time slice begins<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "to": {
+          "format": "date-time",
+          "description": "Date and time the time slice ends<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "services": {
+          "description": "List of services availabilities for this time slice",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ServiceAvailabilityItemModel"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "UnitAttributeModel": {
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Id of unit attribute",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name of the unit attribute",
+          "minLength": 1,
+          "type": "string"
+        },
+        "description": {
+          "description": "Description of unit attribute",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UnitGroupAvailabilityItemModel": {
+      "required": [
+        "allowedOverbookingCount",
+        "availableCount",
+        "block",
+        "houseCount",
+        "maintenance",
+        "occupancy",
+        "physicalCount",
+        "sellableCount",
+        "soldCount",
+        "unitGroup"
+      ],
+      "type": "object",
+      "properties": {
+        "unitGroup": {
+          "$ref": "#/definitions/EmbeddedUnitGroupModel"
+        },
+        "physicalCount": {
+          "format": "int32",
+          "description": "The number of units physically existing on the property",
+          "type": "integer"
+        },
+        "houseCount": {
+          "format": "int32",
+          "description": "The number of units physically existing excluding the ones which are out of inventory",
+          "type": "integer"
+        },
+        "soldCount": {
+          "format": "int32",
+          "description": "The number of sold units including units picked up from blocks",
+          "type": "integer"
+        },
+        "occupancy": {
+          "format": "double",
+          "description": "The percent value indicating the occupancy",
+          "type": "number"
+        },
+        "availableCount": {
+          "format": "int32",
+          "description": "The number of units still available. This is the house count excluding the out of order units minus\r\nthe already sold units.",
+          "type": "integer"
+        },
+        "sellableCount": {
+          "format": "int32",
+          "description": "The number of units available for selling already considering any defined overbooking limits.\r\nThis number is the minimum of sellable units for the whole property\r\n(or house-level overbooking, if defined) and the sellable units of this unit group.\r\nIf there are only 3 units sellable on the property, but 5 units sellable for\r\nthis unit group, the sellable count will be 3. This situation can occur if another unit group\r\nor the whole house is overbooked.",
+          "type": "integer"
+        },
+        "allowedOverbookingCount": {
+          "format": "int32",
+          "description": "The number of units allowed for overbooking.",
+          "type": "integer"
+        },
+        "maintenance": {
+          "$ref": "#/definitions/MaintenanceModel"
+        },
+        "block": {
+          "$ref": "#/definitions/BlockUnitsModel"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UnitGroupAvailabilityTimeSliceItemModel": {
+      "required": [
+        "from",
+        "property",
+        "to",
+        "unitGroups"
+      ],
+      "type": "object",
+      "properties": {
+        "from": {
+          "format": "date-time",
+          "description": "Date and time the time slice begins<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "to": {
+          "format": "date-time",
+          "description": "Date and time the time slice ends<br />A date and time (without fractional second part) in UTC or with UTC offset as defined in <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "property": {
+          "$ref": "#/definitions/PropertyAvailabilityModel"
+        },
+        "unitGroups": {
+          "description": "List of unit group availabilities for this time slice",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/UnitGroupAvailabilityItemModel"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "securityDefinitions": {
+    "oauth2": {
+      "type": "oauth2",
+      "flow": "implicit",
+      "authorizationUrl": "https://identity.apaleo.com/connect/authorize",
+      "scopes": {
+        "admin": "Full access",
+        "reservations.import": "Import reservations"
+      }
+    }
+  }
+}

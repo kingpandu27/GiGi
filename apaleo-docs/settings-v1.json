@@ -1,0 +1,3872 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "apaleo Settings API",
+    "description": "Set up and change global account and property settings.",
+    "version": "v1"
+  },
+  "paths": {
+    "/settings/v1/capture-policies": {
+      "get": {
+        "tags": [
+          "CapturePolicies"
+        ],
+        "summary": "Get all capture policies.",
+        "description": "Get the list of capture policies.<br>You must have at least one of these scopes: 'settings.read, setup.read, setup.manage'.",
+        "operationId": "SettingsCapture-policiesGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyId",
+            "description": "Filter capture policies by the specified property",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "pageNumber",
+            "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content.",
+            "type": "integer",
+            "default": 1
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "description": "Items per page. Default: 500. Maximum: 500.",
+            "type": "integer",
+            "default": 500
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "schema": {
+              "$ref": "#/definitions/CapturePolicyListModel"
+            }
+          },
+          "204": {
+            "description": "No capture policies could be found."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.read",
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/capture-policies/{id}": {
+      "get": {
+        "tags": [
+          "CapturePolicies"
+        ],
+        "summary": "Get a specific capture policy.",
+        "description": "Get a specific capture policy.<br>You must have at least one of these scopes: 'settings.read, setup.read, setup.manage'.",
+        "operationId": "SettingsCapture-policiesByIdGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The ID of the capture policy.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "schema": {
+              "$ref": "#/definitions/CapturePolicyModel"
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.read",
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "CapturePolicies"
+        ],
+        "summary": "Allows to modify properties of a capture policy.",
+        "description": "Here is the list of operations that are currently allowed:\r\n- Replace captureNoShowFee flag\r\n- Replace captureCancellationFee flag\r\n- Replace capturePrepayment flag\r\n- Replace PostOtaBankTransferOnCheckOut flag\r\n- Replace capturePayment configuration<br>You must have at least one of these scopes: 'settings.manage, setup.manage'.",
+        "operationId": "SettingsCapture-policiesByIdPatch",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The id of the capture policy to be modified.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Define the list of operations to be applied to the resource. Learn more about JSON Patch here: http://jsonpatch.com/.",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Operation"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.manage",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/city-tax": {
+      "post": {
+        "tags": [
+          "CityTax"
+        ],
+        "summary": "Create a city tax.",
+        "description": "<br>You must have at least one of these scopes: 'settings.manage, setup.manage'.",
+        "operationId": "SettingsCity-taxPost",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "description": "Unique key for safely retrying requests without accidentally performing the same operation twice. \nWe'll always send back the same response for requests made with the same key, \nand keys can't be reused with different request parameters. Keys expire after 24 hours.",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "The definition of the city tax.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateCityTaxModel"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "City tax successfully created.",
+            "schema": {
+              "$ref": "#/definitions/CityTaxCreatedModel"
+            },
+            "headers": {
+              "Location": {
+                "description": "The location of the created resource.",
+                "type": "string"
+              }
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.manage",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "CityTax"
+        ],
+        "summary": "Get all city taxes.",
+        "description": "Get the list of all city taxes.<br>You must have at least one of these scopes: 'settings.read, setup.read, setup.manage'.",
+        "operationId": "SettingsCity-taxGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyId",
+            "description": "Filter by the specified property",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "schema": {
+              "$ref": "#/definitions/CityTaxListModel"
+            }
+          },
+          "204": {
+            "description": "No city taxes found."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.read",
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/city-tax/{id}": {
+      "get": {
+        "tags": [
+          "CityTax"
+        ],
+        "summary": "Get a specific city tax.",
+        "description": "Get a specific city tax.<br>You must have at least one of these scopes: 'settings.read, setup.read, setup.manage'.",
+        "operationId": "SettingsCity-taxByIdGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The ID of the city tax.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "languages",
+            "description": "'all' or comma separated list of two-letter language codes (ISO Alpha-2)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "schema": {
+              "$ref": "#/definitions/CityTaxModel"
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.read",
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "CityTax"
+        ],
+        "summary": "Allows to modify city tax",
+        "description": "Here is the list of operations that are currently allowed:\r\n- Replace name and description\r\n- Replace type\r\n- Replace taxHandlingType\r\n- Replace value\r\n- Replace limit\r\n- Replace, add, or remove subcategories\r\n- Replace, add, or remove pricingRules\r\n- Replace vatType\r\n- Replace priority\r\n- Replace includeCityTaxInRateAmount\r\n- Replace, add, or remove ignoredFor<br>You must have at least one of these scopes: 'settings.manage, setup.manage'.",
+        "operationId": "SettingsCity-taxByIdPatch",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The id of the city tax to be modified.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Define the list of operations to be applied to the resource. Learn more about JSON Patch here: http://jsonpatch.com/.",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Operation"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.manage",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "CityTax"
+        ],
+        "summary": "Delete a city tax",
+        "description": "Use this call to delete a city tax.<br>You must have at least one of these scopes: 'settings.manage, setup.manage'.",
+        "operationId": "SettingsCity-taxByIdDelete",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The ID of the city tax to remove.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.manage",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/sub-accounts": {
+      "get": {
+        "tags": [
+          "CustomSubAccounts"
+        ],
+        "summary": "Returns a list of all sub-accounts.",
+        "description": "Returns a list of all sub-accounts.<br>You must have at least one of these scopes: 'subledger.read, setup.read, setup.manage'.",
+        "operationId": "SettingsSub-accountsGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyId",
+            "description": "ID of the property",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "pageNumber",
+            "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content.",
+            "type": "integer",
+            "default": 1
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "description": "Items per page. Default: 500. Maximum: 500.",
+            "type": "integer",
+            "default": 500
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "schema": {
+              "$ref": "#/definitions/CustomSubAccountsListModel"
+            }
+          },
+          "204": {
+            "description": "No sub-accounts found."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "subledger.read",
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "CustomSubAccounts"
+        ],
+        "summary": "Create a sub-account.",
+        "description": "Create a sub-account.<br>You must have at least one of these scopes: 'subledger.manage, setup.manage'.",
+        "operationId": "SettingsSub-accountsPost",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "description": "Unique key for safely retrying requests without accidentally performing the same operation twice. \nWe'll always send back the same response for requests made with the same key, \nand keys can't be reused with different request parameters. Keys expire after 24 hours.",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "The definition of the sub-account.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateCustomSubAccountModel"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Creation of the new sub-account was successful.",
+            "schema": {
+              "$ref": "#/definitions/CustomSubAccountCreatedModel"
+            },
+            "headers": {
+              "Location": {
+                "description": "The location of the created resource.",
+                "type": "string"
+              }
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "subledger.manage",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/sub-accounts/$count": {
+      "get": {
+        "tags": [
+          "CustomSubAccounts"
+        ],
+        "summary": "Returns number of sub-accounts.",
+        "description": "Returns number of sub-account.<br>You must have at least one of these scopes: 'subledger.read, setup.read, setup.manage'.",
+        "operationId": "SettingsSub-accounts$countGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyId",
+            "description": "ID of the property",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "schema": {
+              "$ref": "#/definitions/CountModel"
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "subledger.read",
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/sub-accounts/{id}": {
+      "get": {
+        "tags": [
+          "CustomSubAccounts"
+        ],
+        "summary": "Returns one sub-account.",
+        "description": "Get a sub-account by ID.<br>You must have at least one of these scopes: 'subledger.read, setup.read, setup.manage'.",
+        "operationId": "SettingsSub-accountsByIdGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The ID of the sub-account.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "schema": {
+              "$ref": "#/definitions/CustomSubAccountModel"
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "subledger.read",
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "CustomSubAccounts"
+        ],
+        "summary": "Allows to modify the name of the sub-account.",
+        "description": "Allows to modify the name of the sub-account.<br>You must have at least one of these scopes: 'subledger.manage, setup.manage'.",
+        "operationId": "SettingsSub-accountsByIdPatch",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The ID of the sub-account.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Define the list of operations to be applied to the resource. Learn more about JSON Patch here: http://jsonpatch.com/.",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Operation"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The sub-account was successfully modified."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "subledger.manage",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "head": {
+        "tags": [
+          "CustomSubAccounts"
+        ],
+        "summary": "Check if the sub-account exists.",
+        "description": "Check if the sub-account exists.<br>You must have at least one of these scopes: 'subledger.read, setup.read, setup.manage'.",
+        "operationId": "SettingsSub-accountsByIdHead",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The ID of the sub-account.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The sub-account exists."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "subledger.read",
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "CustomSubAccounts"
+        ],
+        "summary": "Delete a custom sub-account",
+        "description": "Use this call to delete a custom sub-accounts.\r\nWhen you delete a custom sub-account, the corresponding accounting accounts are either archived (if there are some transactions posted),\r\nor deleted (if no transactions were posted).<br>You must have at least one of these scopes: 'subledger.manage, setup.manage'.",
+        "operationId": "SettingsSub-accountsByIdDelete",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The ID of the sub-accounts.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deletion of the sub-account was successful."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "subledger.manage",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/features/{propertyId}": {
+      "get": {
+        "tags": [
+          "FeatureSettings"
+        ],
+        "summary": "Get feature settings for a property.",
+        "description": "Get feature settings for a property.<br>You must have at least one of these scopes: 'settings.read, setup.read, setup.manage'.",
+        "operationId": "SettingsFeaturesByPropertyIdGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "propertyId",
+            "description": "The ID of the property.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns feature settings.",
+            "schema": {
+              "$ref": "#/definitions/FeatureSettingsModel"
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.read",
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "FeatureSettings"
+        ],
+        "summary": "Allows to modify feature settings",
+        "description": "Here is the list of operations that are currently allowed:\r\n- Replace areCustomRevenueSubAccountsEnabled flag\r\n- Replace performAccountingForOpenInvoiceActions flag\r\n- Replace showRecipientForEachLineItemOnTheInvoice flag\r\n- Replace addCityTaxOnReservationCreation flag\r\n- Replace maxAmountForMinimalInvoices value\r\n- Replace invoiceNumberPattern value\r\n- Replace advanceInvoiceNumberPattern value<br>You must have at least one of these scopes: 'features.toggle, setup.manage'.",
+        "operationId": "SettingsFeaturesByPropertyIdPatch",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "propertyId",
+            "description": "The ID of the property you want to toggle features for.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Define the list of operations to be applied to the resource. Learn more about JSON Patch here: http://jsonpatch.com/.",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Operation"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "features.toggle",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/invoice-address": {
+      "get": {
+        "tags": [
+          "InvoiceAddress"
+        ],
+        "summary": "Get invoice addresses",
+        "description": "Get the list of all invoice addresses.<br>You must have at least one of these scopes: 'setup.read, setup.manage, settings.read, settings.manage'.",
+        "operationId": "SettingsInvoice-addressGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyIds",
+            "description": "",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "schema": {
+              "$ref": "#/definitions/InvoiceAddressListModel"
+            }
+          },
+          "204": {
+            "description": "No content."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "admin",
+              "setup.read",
+              "setup.manage",
+              "settings.read",
+              "settings.manage"
+            ]
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "InvoiceAddress"
+        ],
+        "summary": "Create or update invoice addresses for one or more properties.",
+        "description": "If the address does not exist for one of the specified properties, it is created. If it exists, it is completely replaced.<br>You must have at least one of these scopes: 'setup.manage, settings.manage'.",
+        "operationId": "SettingsInvoice-addressPut",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyIds",
+            "required": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Address displayed on invoices.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/InvoiceAddressCreateOrReplaceModel"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "admin",
+              "setup.manage",
+              "settings.manage"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "InvoiceAddress"
+        ],
+        "summary": "Change fields in the invoice address of one or more properties.",
+        "description": "Here is the list of operations that are currently allowed:\r\n- Replace AddressLine1\r\n- Add, replace or delete AddressLine2\r\n- Replace PostalCode\r\n- Replace City\r\n- Replace CountryCode<br>You must have at least one of these scopes: 'setup.manage, settings.manage'.",
+        "operationId": "SettingsInvoice-addressPatch",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyIds",
+            "required": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Operation"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "admin",
+              "setup.manage",
+              "settings.manage"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/languages": {
+      "get": {
+        "tags": [
+          "Languages"
+        ],
+        "summary": "Get the language settings for the account",
+        "description": "Get the language settings<br>You must have at least one of these scopes: 'settings.read, setup.read, setup.manage'.",
+        "operationId": "SettingsLanguagesGet",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns all the account languages.",
+            "schema": {
+              "$ref": "#/definitions/LanguagesModel"
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.read",
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Languages"
+        ],
+        "summary": "Replaces the language settings for the account",
+        "description": "Use this call to modify the language settings of the account.<br>You must have at least one of these scopes: 'settings.manage, setup.manage'.",
+        "operationId": "SettingsLanguagesPut",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "The definition of the language settings.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ReplaceLanguagesModel"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Replace of the language settings was successful."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.manage",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/market-segments/{id}": {
+      "get": {
+        "tags": [
+          "MarketSegment"
+        ],
+        "summary": "Get a market segment.",
+        "description": "Get a market segment by id.<br>You must have at least one of these scopes: 'setup.read, setup.manage'.",
+        "operationId": "SettingsMarket-segmentsByIdGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The id of the market segment.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Return market segment.",
+            "schema": {
+              "$ref": "#/definitions/MarketSegmentModel"
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "head": {
+        "tags": [
+          "MarketSegment"
+        ],
+        "summary": "Check if a market segment exists.",
+        "description": "Check if a market segment exists by id.<br>You must have at least one of these scopes: 'setup.read, setup.manage'.",
+        "operationId": "SettingsMarket-segmentsByIdHead",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The id of the market segment.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The market segment exists."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "MarketSegment"
+        ],
+        "summary": "Allows to modify market segment.",
+        "description": "Here is the list of operations that are currently allowed:\r\n- Replace name\r\n- Add, replace and remove description\r\n- Add, replace and remove propertyIds<br>You must have at least one of these scopes: 'settings.manage, setup.manage'.",
+        "operationId": "SettingsMarket-segmentsByIdPatch",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The id of the market segment to be modified.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Define the list of operations to be applied to the resource. Learn more about JSON Patch here: http://jsonpatch.com/.",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Operation"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.manage",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "MarketSegment"
+        ],
+        "summary": "Delete a market segment.",
+        "description": "Use this call to delete a market segment.<br>You must have this scope: 'setup.manage'.",
+        "operationId": "SettingsMarket-segmentsByIdDelete",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The id of the market segment.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deletion of the market segment was successful."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/market-segments": {
+      "get": {
+        "tags": [
+          "MarketSegment"
+        ],
+        "summary": "Returns a list of all market segments, filtered by the specified parameters.",
+        "description": "<br>You must have at least one of these scopes: 'setup.read, setup.manage'.",
+        "operationId": "SettingsMarket-segmentsGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyIds",
+            "description": "Return market segments with any of the specified property ids",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageNumber",
+            "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content.",
+            "type": "integer",
+            "default": 1
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "description": "Items per page. Default: 500. Maximum: 500.",
+            "type": "integer",
+            "default": 500
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Return market segments.",
+            "schema": {
+              "$ref": "#/definitions/MarketSegmentListModel"
+            }
+          },
+          "204": {
+            "description": "No market segments could be found."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "MarketSegment"
+        ],
+        "summary": "Create a market segment",
+        "description": "<br>You must have at least one of these scopes: 'settings.manage, setup.manage'.",
+        "operationId": "SettingsMarket-segmentsPost",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "description": "Unique key for safely retrying requests without accidentally performing the same operation twice. \nWe'll always send back the same response for requests made with the same key, \nand keys can't be reused with different request parameters. Keys expire after 24 hours.",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "The definition of the market segment.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateMarketSegmentModel"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Market segment successfully created.",
+            "schema": {
+              "$ref": "#/definitions/MarketSegmentCreatedModel"
+            },
+            "headers": {
+              "Location": {
+                "description": "The location of the created resource.",
+                "type": "string"
+              }
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.manage",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/market-segments/$count": {
+      "get": {
+        "tags": [
+          "MarketSegment"
+        ],
+        "summary": "Returns number of market segments.",
+        "description": "Returns number of market segments.<br>You must have at least one of these scopes: 'setup.read, setup.manage'.",
+        "operationId": "SettingsMarket-segments$countGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "propertyIds",
+            "description": "Return market segments with any of the specified property ids",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/CountModel"
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/properties/{id}": {
+      "get": {
+        "tags": [
+          "PropertySettings"
+        ],
+        "summary": "Get property settings",
+        "description": "Get base settings for a property.<br>You must have at least one of these scopes: 'settings.read, setup.read, setup.manage'.",
+        "operationId": "SettingsPropertiesByIdGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The id of the property.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns property settings.",
+            "schema": {
+              "$ref": "#/definitions/PropertySettingsModel"
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.read",
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/properties/{propertyId}/time-slice-definitions/{id}": {
+      "get": {
+        "tags": [
+          "TimeSliceDefinitions"
+        ],
+        "summary": "Get a specific time slice definition",
+        "description": "Get a specific time slice definition for a property. A time slice definition specifies\r\nthe pattern for recurring time slots. The time slots define when reservations\r\nin the property can start or end.\r\nIt is used in the rate plans when managing prices for renting out the units.<br>You must have at least one of these scopes: 'settings.read, setup.read, setup.manage'.",
+        "operationId": "SettingsPropertiesByPropertyIdTime-slice-definitionsByIdGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "propertyId",
+            "description": "The id of the property.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The id of the time slice definition.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "expand",
+            "description": "List of all embedded resources that should be expanded in the response. Possible values are: actions. All other values will be silently ignored.",
+            "type": "array",
+            "items": {
+              "enum": [
+                "actions"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the time slice definition.",
+            "schema": {
+              "$ref": "#/definitions/TimeSliceDefinitionModel"
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.read",
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "TimeSliceDefinitions"
+        ],
+        "summary": "Modifies a specific time slice definition for the property",
+        "description": "Use this call to modify a time slice definition of the property.\r\nHere is the list of operations that are currently allowed:\r\n- Replace Name\r\n- Replace CheckInTime (only possible if the time slice definition is not in-use)\r\n- Replace CheckOutTime (only possible if the time slice definition is not in-use)<br>You must have at least one of these scopes: 'settings.manage, setup.manage'.",
+        "operationId": "SettingsPropertiesByPropertyIdTime-slice-definitionsByIdPatch",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "propertyId",
+            "description": "The id of the property.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The id of the time slice definition.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Define the list of operations to be applied to the resource. Learn more about JSON Patch here: http://jsonpatch.com/.",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Operation"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Time slice definition was successfully modified."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.manage",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "TimeSliceDefinitions"
+        ],
+        "summary": "Delete a certain time slice definition",
+        "description": "Use this call to delete a time slice definition. This is only possible if a time slice definition is not in-use<br>You must have at least one of these scopes: 'settings.manage, setup.manage'.",
+        "operationId": "SettingsPropertiesByPropertyIdTime-slice-definitionsByIdDelete",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "propertyId",
+            "description": "The id of the property.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "description": "The id of the time slice definition.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deletion of the time slice definition was successful."
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.manage",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    },
+    "/settings/v1/properties/{propertyId}/time-slice-definitions": {
+      "get": {
+        "tags": [
+          "TimeSliceDefinitions"
+        ],
+        "summary": "Get time slice definitions",
+        "description": "Get all time slice definitions for a property. A time slice definition specifies\r\nthe pattern for recurring time slots. The time slots define when reservations\r\nin the property can start or end.\r\nThey are used in the rate plans when managing prices for renting out the units.<br>You must have at least one of these scopes: 'settings.read, setup.read, setup.manage'.",
+        "operationId": "SettingsPropertiesByPropertyIdTime-slice-definitionsGet",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "propertyId",
+            "description": "The id of the property.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "expand",
+            "description": "List of all embedded resources that should be expanded in the response. Possible values are: actions. All other values will be silently ignored.",
+            "type": "array",
+            "items": {
+              "enum": [
+                "actions"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the time slice definitions.",
+            "schema": {
+              "$ref": "#/definitions/TimeSliceDefinitionListModel"
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.read",
+              "setup.read",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "TimeSliceDefinitions"
+        ],
+        "summary": "Creates a time slice definition",
+        "description": "Use this call to create a time slice definition.<br>You must have at least one of these scopes: 'settings.manage, setup.manage'.",
+        "operationId": "SettingsPropertiesByPropertyIdTime-slice-definitionsPost",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "propertyId",
+            "description": "The id of the property.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "description": "Unique key for safely retrying requests without accidentally performing the same operation twice. \nWe'll always send back the same response for requests made with the same key, \nand keys can't be reused with different request parameters. Keys expire after 24 hours.",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "The payload of the time slice definition.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateTimeSliceDefinitionModel"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Creation of a new time slice definition was successful.",
+            "schema": {
+              "$ref": "#/definitions/TimeSliceDefinitionCreatedModel"
+            },
+            "headers": {
+              "Location": {
+                "description": "The location of the created resource.",
+                "type": "string"
+              }
+            }
+          },
+          "404": {
+            "description": "The Request-URI could not be found."
+          },
+          "415": {
+            "description": "Unsupported media type."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "You are unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "499": {
+            "description": "Client closed request."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          },
+          "503": {
+            "description": "The server is currently unavailable. Please try later."
+          },
+          "422": {
+            "description": "Validation errors in the request body or query params.",
+            "schema": {
+              "$ref": "#/definitions/MessageItemCollection"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "settings.manage",
+              "setup.manage",
+              "admin"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "ActionModel[TimeSliceDefinitionAction,NotAllowedTimeSliceDefinitionActionReason]": {
+      "required": [
+        "action",
+        "isAllowed"
+      ],
+      "type": "object",
+      "properties": {
+        "action": {
+          "enum": [
+            "ModifyCheckInCheckOutTime",
+            "Delete"
+          ],
+          "type": "string"
+        },
+        "isAllowed": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ActionReasonModel[NotAllowedTimeSliceDefinitionActionReason]"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ActionReasonModel[NotAllowedTimeSliceDefinitionActionReason]": {
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "ModifyCheckInCheckOutTimeNotAllowedForUsedTimeSliceDefinition",
+            "DeleteIsNotAllowedForUsedTimeSliceDefinition"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CapturePolicyItemModel": {
+      "required": [
+        "captureCancellationFee",
+        "captureNoShowFee",
+        "capturePayment",
+        "capturePrepayment",
+        "code",
+        "id",
+        "postOtaBankTransferOnCheckOut",
+        "propertyId"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The ID of the capture policy",
+          "type": "string"
+        },
+        "code": {
+          "description": "The code of the capture policy",
+          "type": "string"
+        },
+        "captureNoShowFee": {
+          "description": "Specify whether the no-show fee should be captured automatically, when a reservation is set to no-show",
+          "type": "boolean"
+        },
+        "captureCancellationFee": {
+          "description": "Specify whether the cancellation fee should be captured automatically, when a reservation is cancelled",
+          "type": "boolean"
+        },
+        "capturePrepayment": {
+          "description": "Specify if prepayments should be captured automatically, when a reservation is created or its payment account changed",
+          "type": "boolean"
+        },
+        "postOtaBankTransferOnCheckOut": {
+          "description": "Specify if reservations coming from source or channel Booking.com will be automatically marked as paid on check-out. Caution: only select this, if you configured Booking.com > Finance to be 'Payments by Booking.com'",
+          "type": "boolean"
+        },
+        "capturePayment": {
+          "description": "Specify if and when payments should be captured automatically.",
+          "enum": [
+            "Manual",
+            "CheckIn",
+            "CheckOut"
+          ],
+          "type": "string"
+        },
+        "propertyId": {
+          "description": "The property this capture policy is valid for",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CapturePolicyListModel": {
+      "required": [
+        "capturePolicies",
+        "count"
+      ],
+      "type": "object",
+      "properties": {
+        "capturePolicies": {
+          "description": "List of capture policies",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CapturePolicyItemModel"
+          }
+        },
+        "count": {
+          "format": "int64",
+          "description": "Total count of items",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"capturePolicies\": [\n    {\n      \"id\": \"MUC-CAP\",\n      \"code\": \"CAP\",\n      \"captureNoShowFee\": false,\n      \"captureCancellationFee\": false,\n      \"capturePrepayment\": true,\n      \"postOtaBankTransferOnCheckOut\": false,\n      \"capturePayment\": \"CheckOut\",\n      \"propertyId\": \"MUC\"\n    }\n  ],\n  \"count\": 1\n}"
+    },
+    "CapturePolicyModel": {
+      "required": [
+        "captureCancellationFee",
+        "captureNoShowFee",
+        "capturePayment",
+        "capturePrepayment",
+        "id",
+        "postOtaBankTransferOnCheckOut",
+        "propertyId"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The ID of the capture policy",
+          "type": "string"
+        },
+        "code": {
+          "description": "The code of the capture policy",
+          "type": "string"
+        },
+        "captureNoShowFee": {
+          "description": "Specify whether the no-show fee should be captured automatically, when a reservation is set to no-show",
+          "type": "boolean"
+        },
+        "captureCancellationFee": {
+          "description": "Specify whether the cancellation fee should be captured automatically, when a reservation is cancelled",
+          "type": "boolean"
+        },
+        "capturePrepayment": {
+          "description": "Specify if prepayments should be captured automatically, when a reservation is created or its payment account changed",
+          "type": "boolean"
+        },
+        "postOtaBankTransferOnCheckOut": {
+          "description": "Specify if reservations coming from source or channel Booking.com will be automatically marked as paid on check-out. Caution: only select this, if you configured Booking.com > Finance to be 'Payments by Booking.com'",
+          "type": "boolean"
+        },
+        "capturePayment": {
+          "description": "Specify if and when payments should be captured automatically.",
+          "enum": [
+            "Manual",
+            "CheckIn",
+            "CheckOut"
+          ],
+          "type": "string"
+        },
+        "propertyId": {
+          "description": "The property this capture policy is valid for",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"id\": \"MUC-CAP\",\n  \"code\": \"CAP\",\n  \"captureNoShowFee\": false,\n  \"captureCancellationFee\": false,\n  \"capturePrepayment\": true,\n  \"postOtaBankTransferOnCheckOut\": false,\n  \"capturePayment\": \"CheckOut\",\n  \"propertyId\": \"MUC\"\n}"
+    },
+    "CityTaxConfigModel": {
+      "type": "object",
+      "properties": {
+        "distributionChannel": {
+          "$ref": "#/definitions/DistributionChannelTaxConfigModel"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CityTaxCreatedModel": {
+      "required": [
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The city tax ID",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"id\": \"MUC-FLE\"\n}"
+    },
+    "CityTaxItemModel": {
+      "required": [
+        "code",
+        "description",
+        "id",
+        "includeCityTaxInRateAmount",
+        "name",
+        "priority",
+        "propertyId",
+        "taxHandlingType",
+        "type",
+        "value",
+        "vatType"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The ID of this city tax",
+          "type": "string"
+        },
+        "code": {
+          "description": "The code for the city tax",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name of the city tax",
+          "minLength": 1,
+          "type": "string"
+        },
+        "description": {
+          "description": "The description of the city tax",
+          "minLength": 1,
+          "type": "string"
+        },
+        "propertyId": {
+          "description": "The ID of the property for which the city tax was created",
+          "type": "string"
+        },
+        "type": {
+          "description": "The base on which the city tax is calculated",
+          "enum": [
+            "PercentOfGross",
+            "PercentOfNet",
+            "PerRoomPerNight",
+            "PerPersonPerNight",
+            "PerPersonPerNightBasedOnNetPrice",
+            "PerPersonPerNightBasedOnGrossPrice"
+          ],
+          "type": "string"
+        },
+        "taxHandlingType": {
+          "description": "How to treat the calculated city tax: as before tax or after tax",
+          "enum": [
+            "BeforeTax",
+            "AfterTax"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "format": "double",
+          "description": "Depending on the type, the percent or multiplier used to calculate city tax",
+          "type": "number"
+        },
+        "vatType": {
+          "description": "Specifies which VAT applies.",
+          "enum": [
+            "Null",
+            "VeryReduced",
+            "Reduced",
+            "Normal",
+            "Without",
+            "Special",
+            "Special1",
+            "Special2",
+            "ReducedCovid19",
+            "NormalCovid19",
+            "Mixed"
+          ],
+          "type": "string"
+        },
+        "priority": {
+          "format": "int32",
+          "description": "Order in which city taxes should be applied. Lower numbers are applied first",
+          "type": "integer"
+        },
+        "includeCityTaxInRateAmount": {
+          "description": "Whether city tax is included in the rate, or added on top of it. Default is `false`",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CityTaxListModel": {
+      "required": [
+        "cityTaxes",
+        "count"
+      ],
+      "type": "object",
+      "properties": {
+        "cityTaxes": {
+          "description": "List of city taxes",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CityTaxItemModel"
+          }
+        },
+        "count": {
+          "format": "int64",
+          "description": "Total count of items",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"cityTaxes\": [\n    {\n      \"id\": \"BER-TAX\",\n      \"code\": \"TAX\",\n      \"name\": \"Bettensteuer\",\n      \"description\": \"5 Euro per person per night\",\n      \"propertyId\": \"BER\",\n      \"type\": \"PerPersonPerNight\",\n      \"taxHandlingType\": \"AfterTax\",\n      \"value\": 1.0,\n      \"vatType\": \"Without\",\n      \"priority\": 1,\n      \"includeCityTaxInRateAmount\": false\n    }\n  ],\n  \"count\": 1\n}"
+    },
+    "CityTaxModel": {
+      "required": [
+        "code",
+        "description",
+        "id",
+        "includeCityTaxInRateAmount",
+        "name",
+        "priority",
+        "propertyId",
+        "taxHandlingType",
+        "type",
+        "value",
+        "vatType"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The ID of this city tax",
+          "type": "string"
+        },
+        "code": {
+          "description": "The code for the city tax",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name of the city tax, as displayed to guests on invoice, offer, etc.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "description": "The description of the city tax, as displayed to guests.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "propertyId": {
+          "description": "The ID of the property for which the city tax was created",
+          "type": "string"
+        },
+        "type": {
+          "description": "The base on which the city tax is calculated.",
+          "enum": [
+            "PercentOfGross",
+            "PercentOfNet",
+            "PerRoomPerNight",
+            "PerPersonPerNight",
+            "PerPersonPerNightBasedOnNetPrice",
+            "PerPersonPerNightBasedOnGrossPrice"
+          ],
+          "type": "string"
+        },
+        "taxHandlingType": {
+          "description": "How to treat the calculated city tax: as before tax or after tax",
+          "enum": [
+            "BeforeTax",
+            "AfterTax"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "format": "double",
+          "description": "Depending on the type, the percent or multiplier used to calculate city tax",
+          "type": "number"
+        },
+        "limit": {
+          "format": "int32",
+          "description": "If set, limits the calculation of the city tax to the specified number of time slices, starting from the beginning.\n\r\nIf not set, the city tax will be calculated for the whole stay.",
+          "type": "integer"
+        },
+        "subcategories": {
+          "description": "Additional subcategories for different age groups that are eligible for a reduced city tax.  Only set if the type is 'PerPersonPerNight', 'PercentOfGross', 'PerPersonPerNightBasedOnNetPrice' or 'PerPersonPerNightBasedOnGrossPrice'",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CityTaxSubcategoryModel"
+          }
+        },
+        "pricingRules": {
+          "description": "Additional set of rules where you can set a fixed city tax value based on the accommodation cost. Only set if the type is 'PerPersonPerNightBasedOnNetPrice' or 'PerPersonPerNightBasedOnGrossPrice'",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CityTaxPricingRuleModel"
+          }
+        },
+        "vatType": {
+          "description": "Specifies which VAT applies.",
+          "enum": [
+            "Null",
+            "VeryReduced",
+            "Reduced",
+            "Normal",
+            "Without",
+            "Special",
+            "Special1",
+            "Special2",
+            "ReducedCovid19",
+            "NormalCovid19",
+            "Mixed"
+          ],
+          "type": "string"
+        },
+        "priority": {
+          "format": "int32",
+          "description": "Order in which city taxes should be applied. Lower numbers are applied first",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "includeCityTaxInRateAmount": {
+          "description": "Whether city tax is included in the rate, or added on top of it. Default is `false`",
+          "type": "boolean"
+        },
+        "ignoredFor": {
+          "description": "The list of rules to define which charges this tax is ignored for",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CityTaxConfigModel"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"id\": \"MUC-TAX\",\n  \"code\": \"TAX\",\n  \"name\": {\n    \"en\": \"City tax\",\n    \"de\": \"City-Tax\"\n  },\n  \"description\": {\n    \"en\": \"2 Euro per person and night. Business travellers and close family members of citizens do not have to pay city tax.\",\n    \"de\": \"2 Euro pro Person und Nacht. Geschäftsreisende und nahe Familienmitglieder von Anwohnern müssen keine City-Tax bezahlen.\"\n  },\n  \"propertyId\": \"MUC\",\n  \"type\": \"PerPersonPerNight\",\n  \"taxHandlingType\": \"BeforeTax\",\n  \"value\": 2.0,\n  \"subcategories\": [\n    {\n      \"name\": {\n        \"en\": \"Children under 12 don't have to pay city tax\",\n        \"de\": \"Kinder unter 12 Jahren zahlen keine City-Tax\"\n      },\n      \"value\": 0.0,\n      \"age\": {\n        \"min\": 0,\n        \"max\": 12\n      }\n    }\n  ],\n  \"pricingRules\": [\n    {\n      \"value\": 0.0,\n      \"maxPrice\": 10.0\n    },\n    {\n      \"value\": 0.5,\n      \"maxPrice\": 25.0\n    },\n    {\n      \"value\": 1.0,\n      \"maxPrice\": 50.0\n    }\n  ],\n  \"vatType\": \"Without\",\n  \"priority\": 1,\n  \"includeCityTaxInRateAmount\": true,\n  \"ignoredFor\": [\n    {\n      \"distributionChannel\": {\n        \"channelCode\": \"ChannelManager\",\n        \"sources\": [\n          \"bookingcom\"\n        ]\n      }\n    }\n  ]\n}"
+    },
+    "CityTaxPricingRuleModel": {
+      "required": [
+        "maxPrice",
+        "value"
+      ],
+      "type": "object",
+      "properties": {
+        "value": {
+          "format": "double",
+          "description": "Fixed value of the tax for the price of up to the MaxPrice",
+          "type": "number"
+        },
+        "maxPrice": {
+          "format": "double",
+          "description": "The maximum price this rule applies to (inclusive)",
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CityTaxSubcategoryAgeModel": {
+      "required": [
+        "max",
+        "min"
+      ],
+      "type": "object",
+      "properties": {
+        "min": {
+          "format": "int32",
+          "description": "The minimum age for the age category. The specified value is included in the age range",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max": {
+          "format": "int32",
+          "description": "The maximum age for the age category. The specified value is included in the age range",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CityTaxSubcategoryModel": {
+      "required": [
+        "age",
+        "name",
+        "value"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The name of the city tax subcategory",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "value": {
+          "format": "double",
+          "description": "Fixed value of the tax for this age category",
+          "type": "number"
+        },
+        "age": {
+          "$ref": "#/definitions/CityTaxSubcategoryAgeModel"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CountModel": {
+      "required": [
+        "count"
+      ],
+      "type": "object",
+      "properties": {
+        "count": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"count\": 50\n}"
+    },
+    "CreateCityTaxModel": {
+      "required": [
+        "description",
+        "name",
+        "propertyId",
+        "taxHandlingType",
+        "type",
+        "value",
+        "vatType"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The name of the city tax, as displayed to guests on invoice, offer, etc.\n\r\nTypical names are city tax or tourist tax.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "description": "The description of the city tax, as displayed to guests. Add information on when it applies, and how it is calculated.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "propertyId": {
+          "description": "The ID of the property for which the city tax is created",
+          "type": "string"
+        },
+        "type": {
+          "description": "The base on which the city tax is calculated.",
+          "enum": [
+            "PercentOfGross",
+            "PercentOfNet",
+            "PerRoomPerNight",
+            "PerPersonPerNight",
+            "PerPersonPerNightBasedOnNetPrice",
+            "PerPersonPerNightBasedOnGrossPrice"
+          ],
+          "type": "string"
+        },
+        "taxHandlingType": {
+          "description": "How to treat the calculated city tax: as before tax or after tax",
+          "enum": [
+            "BeforeTax",
+            "AfterTax"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "format": "double",
+          "description": "Depending on the type, the percent or multiplier used to calculate city tax",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "number"
+        },
+        "vatType": {
+          "description": "If the city tax is subject to VAT, specify which VAT applies. If not, specify 'Without'.",
+          "enum": [
+            "Null",
+            "VeryReduced",
+            "Reduced",
+            "Normal",
+            "Without",
+            "Special",
+            "Special1",
+            "Special2",
+            "ReducedCovid19",
+            "NormalCovid19",
+            "Mixed"
+          ],
+          "type": "string"
+        },
+        "code": {
+          "description": "The code for the city tax",
+          "type": "string"
+        },
+        "priority": {
+          "format": "int32",
+          "description": "Order in which city taxes should be applied. Lower numbers are applied first.\r\nIf not provided tax receives priority of existing tax priority + 1, or 1 if no other city tax for this property exists.",
+          "type": "integer"
+        },
+        "includeCityTaxInRateAmount": {
+          "description": "Whether city tax is included in the rate, or added on top of it. Default is `false`",
+          "type": "boolean"
+        },
+        "limit": {
+          "format": "int32",
+          "description": "If set, limits the calculation of the city tax to the specified number of time slices, starting from the beginning.\n\r\nIf not set, the city tax will be calculated for the whole stay.",
+          "type": "integer"
+        },
+        "subcategories": {
+          "description": "Additional subcategories for different age groups that are eligible for a reduced city tax. Can only be set if the type is 'PerPersonPerNight', 'PercentOfGross', 'PerPersonPerNightBasedOnNetPrice' or 'PerPersonPerNightBasedOnGrossPrice'",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CityTaxSubcategoryModel"
+          }
+        },
+        "pricingRules": {
+          "description": "Additional set of rules where you can set a fixed city tax value based on the accommodation cost. Only set if the type is 'PerPersonPerNightBasedOnNetPrice' or 'PerPersonPerNightBasedOnGrossPrice'",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CityTaxPricingRuleModel"
+          }
+        },
+        "ignoredFor": {
+          "description": "The list of rules to define which charges this tax is ignored for",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CityTaxConfigModel"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"name\": {\n    \"en\": \"City tax\",\n    \"de\": \"City-Tax\"\n  },\n  \"description\": {\n    \"en\": \"2 Euro per person and night. Business travellers and close family members of citizens do not have to pay city tax.\",\n    \"de\": \"2 Euro pro Person und Nacht. Geschäftsreisende und nahe Familienmitglieder von Anwohnern müssen keine City-Tax bezahlen.\"\n  },\n  \"propertyId\": \"MUC\",\n  \"type\": \"PerPersonPerNight\",\n  \"taxHandlingType\": \"BeforeTax\",\n  \"value\": 2.0,\n  \"vatType\": \"Normal\",\n  \"code\": \"TAX\",\n  \"priority\": 1,\n  \"includeCityTaxInRateAmount\": false,\n  \"subcategories\": [\n    {\n      \"name\": {\n        \"en\": \"Children under 12 don't have to pay city tax\",\n        \"de\": \"Kinder unter 12 Jahren zahlen keine City-Tax\"\n      },\n      \"value\": 0.0,\n      \"age\": {\n        \"min\": 0,\n        \"max\": 12\n      }\n    }\n  ],\n  \"ignoredFor\": [\n    {\n      \"distributionChannel\": {\n        \"channelCode\": \"ChannelManager\",\n        \"sources\": [\n          \"bookingcom\"\n        ]\n      }\n    }\n  ]\n}"
+    },
+    "CreateCustomSubAccountModel": {
+      "required": [
+        "code",
+        "name",
+        "propertyId",
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "propertyId": {
+          "description": "ID of the property",
+          "type": "string"
+        },
+        "code": {
+          "description": "Code of the sub-account. Has to be unique per property, and must not be one of the reserved codes:\r\n- Unspecified\r\n- System\r\n- Normal\r\n- Reduced\r\n- VeryReduced\r\n- Special\r\n- Null\r\n- Without",
+          "pattern": "^[a-zA-Z0-9]+$",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the sub-account",
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "description": "Service type of the sub-account",
+          "enum": [
+            "Other",
+            "Accommodation",
+            "FoodAndBeverages"
+          ],
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"propertyId\": \"MUC\",\n  \"code\": \"TEA\",\n  \"name\": \"Finest green tea\",\n  \"type\": \"FoodAndBeverages\"\n}"
+    },
+    "CreateMarketSegmentModel": {
+      "required": [
+        "code",
+        "name"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "description": "The code of the market segment",
+          "maxLength": 10,
+          "minLength": 3,
+          "pattern": "^[a-zA-Z0-9_]*$",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name of the market segment",
+          "minLength": 1,
+          "type": "string"
+        },
+        "description": {
+          "description": "The description of the market segment",
+          "type": "string"
+        },
+        "propertyIds": {
+          "description": "The list of property ids this market segment belongs to",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"code\": \"BUSR\",\n  \"name\": \"Business Groups\",\n  \"description\": \"Social groups (Weddings etc.)\",\n  \"propertyIds\": [\n    \"MUC\",\n    \"BER\"\n  ]\n}"
+    },
+    "CreateTimeSliceDefinitionModel": {
+      "required": [
+        "checkInTime",
+        "checkOutTime",
+        "name",
+        "template"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The name of the time slice definition",
+          "minLength": 1,
+          "type": "string"
+        },
+        "template": {
+          "description": "The choice between over-night, which will be from check-in to check-out time, or day-use, which is from check-out to check-in time",
+          "enum": [
+            "DayUse",
+            "OverNight"
+          ],
+          "type": "string"
+        },
+        "checkInTime": {
+          "description": "The check-in time for the time slice definition<br />A time (without fractional second part) as defined in the <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "checkOutTime": {
+          "description": "The check-out time for the time slice definition<br />A time (without fractional second part) as defined in the <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"name\": \"Over Night\",\n  \"template\": \"OverNight\",\n  \"checkInTime\": \"17:00:00\",\n  \"checkOutTime\": \"11:00:00\"\n}"
+    },
+    "CustomSubAccountCreatedModel": {
+      "required": [
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The ID of the sub-account",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"id\": \"MUC-Tea\"\n}"
+    },
+    "CustomSubAccountModel": {
+      "required": [
+        "code",
+        "id",
+        "name",
+        "propertyId",
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The ID of the sub-account",
+          "type": "string"
+        },
+        "propertyId": {
+          "description": "ID of the property",
+          "type": "string"
+        },
+        "code": {
+          "description": "Code of the sub-account.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the sub-account",
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "description": "Service type of the sub-account",
+          "enum": [
+            "Other",
+            "Accommodation",
+            "FoodAndBeverages"
+          ],
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"id\": \"MUC-TEA\",\n  \"propertyId\": \"MUC\",\n  \"code\": \"Tea\",\n  \"name\": \"Finest green tea\",\n  \"type\": \"FoodAndBeverages\"\n}"
+    },
+    "CustomSubAccountsListModel": {
+      "required": [
+        "count",
+        "subAccounts"
+      ],
+      "type": "object",
+      "properties": {
+        "subAccounts": {
+          "description": "List of sub-accounts.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CustomSubAccountModel"
+          }
+        },
+        "count": {
+          "format": "int64",
+          "description": "Total count of items",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"subAccounts\": [\n    {\n      \"id\": \"MUC-TEA\",\n      \"propertyId\": \"MUC\",\n      \"code\": \"Tea\",\n      \"name\": \"Finest green tea\",\n      \"type\": \"FoodAndBeverages\"\n    }\n  ],\n  \"count\": 1\n}"
+    },
+    "DistributionChannelTaxConfigModel": {
+      "required": [
+        "channelCode"
+      ],
+      "type": "object",
+      "properties": {
+        "channelCode": {
+          "enum": [
+            "Direct",
+            "BookingCom",
+            "Ibe",
+            "ChannelManager",
+            "Expedia",
+            "Homelike",
+            "Hrs",
+            "AltoVita",
+            "DesVu"
+          ],
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "remittanceResponsibility": {
+          "enum": [
+            "Hotel",
+            "Ota"
+          ],
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "FeatureSettingsModel": {
+      "required": [
+        "advanceInvoiceNumberPattern",
+        "areCustomRevenueSubAccountsEnabled",
+        "invoiceNumberPattern",
+        "performAccountingForOpenInvoiceActions",
+        "showRecipientForEachLineItemOnTheInvoice"
+      ],
+      "type": "object",
+      "properties": {
+        "areCustomRevenueSubAccountsEnabled": {
+          "description": "Are custom sub-accounts for revenue enabled.",
+          "type": "boolean"
+        },
+        "performAccountingForOpenInvoiceActions": {
+          "description": "Whether marking an AR invoice as written off/paid leads to accounting or not.",
+          "type": "boolean"
+        },
+        "showRecipientForEachLineItemOnTheInvoice": {
+          "description": "Whether to display the main guest's name for each charge on the invoice if the invoice contains charges from several reservations.",
+          "type": "boolean"
+        },
+        "maxAmountForMinimalInvoices": {
+          "format": "double",
+          "description": "If the amount for the invoice is lower than this value, allow creating invoices with the name only.",
+          "type": "number"
+        },
+        "invoiceNumberPattern": {
+          "description": "Pattern to generate the invoice number.\r\nConsists of three parts: custom prefix (optional),\r\ndate template (optional),\r\nand number template (required).\r\nuse '0' for numbers;\r\n'd' or 'dd' for days;\r\n'M' or 'MM' for months;\r\n'yy' or 'yyyy' for years.\r\nTo set a custom prefix, enclose it in quotation marks (\").\r\nAllowed symbols in the prefix: digits, uppercase letters, .,_,-.\r\nExample: pattern \"MUC-\"yyyy0000 will produce invoice numbers like MUC-20190001.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "advanceInvoiceNumberPattern": {
+          "description": "Pattern to generate the advance invoice number.\r\nConsists of three parts: custom prefix (optional),\r\ndate template (optional),\r\nand number template (required).\r\nuse '0' for numbers;\r\n'd' or 'dd' for days;\r\n'M' or 'MM' for months;\r\n'yy' or 'yyyy' for years.\r\nTo set a custom prefix, enclose it in quotation marks (\").\r\nAllowed symbols in the prefix: digits, uppercase letters, .,_,-.\r\nExample: pattern \"MUC-\"yyyy0000 will produce invoice numbers like MUC-20190001.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"areCustomRevenueSubAccountsEnabled\": true,\n  \"performAccountingForOpenInvoiceActions\": true,\n  \"showRecipientForEachLineItemOnTheInvoice\": true,\n  \"maxAmountForMinimalInvoices\": 100.50,\n  \"invoiceNumberPattern\": \"yyMM00000\",\n  \"advanceInvoiceNumberPattern\": \"\\\"A-\\\"yyMM00000\"\n}"
+    },
+    "InvoiceAddressCreateOrReplaceModel": {
+      "required": [
+        "addressLine1",
+        "city",
+        "countryCode",
+        "postalCode"
+      ],
+      "type": "object",
+      "properties": {
+        "addressLine1": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "addressLine2": {
+          "type": "string"
+        },
+        "postalCode": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "city": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "regionCode": {
+          "type": "string"
+        },
+        "countryCode": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"addressLine1\": \"Marienplatz 1\",\n  \"postalCode\": \"80331\",\n  \"city\": \"München\",\n  \"regionCode\": \"DE-BY\",\n  \"countryCode\": \"DE\"\n}"
+    },
+    "InvoiceAddressListModel": {
+      "required": [
+        "addresses",
+        "count"
+      ],
+      "type": "object",
+      "properties": {
+        "addresses": {
+          "description": "List of invoice addresses",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/InvoiceAddressModel"
+          }
+        },
+        "count": {
+          "format": "int64",
+          "description": "Total count of items",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"addresses\": [\n    {\n      \"addressLine1\": \"Marienplatz 1\",\n      \"postalCode\": \"80331\",\n      \"city\": \"München\",\n      \"regionCode\": \"DE-BY\",\n      \"countryCode\": \"DE\",\n      \"propertyId\": \"MUC\"\n    }\n  ],\n  \"count\": 0\n}"
+    },
+    "InvoiceAddressModel": {
+      "required": [
+        "addressLine1",
+        "city",
+        "countryCode",
+        "postalCode",
+        "propertyId"
+      ],
+      "type": "object",
+      "properties": {
+        "addressLine1": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "addressLine2": {
+          "type": "string"
+        },
+        "postalCode": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "city": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "regionCode": {
+          "type": "string"
+        },
+        "countryCode": {
+          "type": "string"
+        },
+        "propertyId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"addressLine1\": \"Marienplatz 1\",\n  \"postalCode\": \"80331\",\n  \"city\": \"München\",\n  \"regionCode\": \"DE-BY\",\n  \"countryCode\": \"DE\",\n  \"propertyId\": \"MUC\"\n}"
+    },
+    "LanguageModel": {
+      "required": [
+        "code",
+        "default",
+        "mandatory"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "default": {
+          "type": "boolean"
+        },
+        "mandatory": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LanguagesModel": {
+      "description": "With this request you can modify the language settings for the account",
+      "required": [
+        "languages"
+      ],
+      "type": "object",
+      "properties": {
+        "languages": {
+          "description": "The languages for the account",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/LanguageModel"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"languages\": [\n    {\n      \"code\": \"en\",\n      \"default\": true,\n      \"mandatory\": true\n    },\n    {\n      \"code\": \"de\",\n      \"default\": false,\n      \"mandatory\": false\n    }\n  ]\n}"
+    },
+    "MarketSegmentCreatedModel": {
+      "required": [
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The market segment ID",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"id\": \"BGTF\"\n}"
+    },
+    "MarketSegmentListModel": {
+      "required": [
+        "count",
+        "marketSegments"
+      ],
+      "type": "object",
+      "properties": {
+        "marketSegments": {
+          "description": "List of market segments",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MarketSegmentModel"
+          }
+        },
+        "count": {
+          "format": "int64",
+          "description": "Total count of items",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"marketSegments\": [\n    {\n      \"id\": \"BUSR\",\n      \"code\": \"BUSR\",\n      \"name\": \"Business Groups\",\n      \"description\": \"Social groups (Weddings etc.)\",\n      \"propertyIds\": [\n        \"MUC\",\n        \"BER\"\n      ]\n    },\n    {\n      \"id\": \"BPCK\",\n      \"code\": \"BPCK\",\n      \"name\": \"Backpackers\",\n      \"description\": \"Backpackers aged 18-30\",\n      \"propertyIds\": [\n        \"MUC\"\n      ]\n    }\n  ],\n  \"count\": 2\n}"
+    },
+    "MarketSegmentModel": {
+      "required": [
+        "code",
+        "id",
+        "name"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The id of the market segment",
+          "minLength": 1,
+          "type": "string"
+        },
+        "code": {
+          "description": "The code of the market segment",
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "description": "The name of the market segment",
+          "minLength": 1,
+          "type": "string"
+        },
+        "description": {
+          "description": "The description of the market segment",
+          "type": "string"
+        },
+        "propertyIds": {
+          "description": "The list of property ids this market segment belongs to",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"id\": \"BUSR\",\n  \"code\": \"BUSR\",\n  \"name\": \"Business Groups\",\n  \"description\": \"Social groups (Weddings etc.)\",\n  \"propertyIds\": [\n    \"MUC\",\n    \"BER\"\n  ]\n}"
+    },
+    "MessageItemCollection": {
+      "type": "object",
+      "properties": {
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "Operation": {
+      "type": "object",
+      "properties": {
+        "value": { },
+        "path": {
+          "type": "string"
+        },
+        "op": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PropertySettingsModel": {
+      "required": [
+        "currency",
+        "timeZone"
+      ],
+      "type": "object",
+      "properties": {
+        "timeZone": {
+          "description": "The time zone",
+          "minLength": 1,
+          "type": "string"
+        },
+        "currency": {
+          "description": "The currency a property works with.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"timeZone\": \"Europe/Berlin\",\n  \"currency\": \"EUR\"\n}"
+    },
+    "ReplaceLanguageModel": {
+      "required": [
+        "code",
+        "mandatory"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "maxLength": 2,
+          "minLength": 2,
+          "type": "string"
+        },
+        "mandatory": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ReplaceLanguagesModel": {
+      "description": "With this request you can modify the language settings for the account",
+      "required": [
+        "languages"
+      ],
+      "type": "object",
+      "properties": {
+        "languages": {
+          "description": "The languages for the account",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ReplaceLanguageModel"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"languages\": [\n    {\n      \"code\": \"en\",\n      \"mandatory\": true\n    },\n    {\n      \"code\": \"de\",\n      \"mandatory\": false\n    }\n  ]\n}"
+    },
+    "TimeSliceDefinitionCreatedModel": {
+      "required": [
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"id\": \"MUC-NIGHT\"\n}"
+    },
+    "TimeSliceDefinitionListModel": {
+      "required": [
+        "count",
+        "timeSliceDefinitions"
+      ],
+      "type": "object",
+      "properties": {
+        "timeSliceDefinitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TimeSliceDefinitionModel"
+          }
+        },
+        "count": {
+          "format": "int64",
+          "description": "Total count of items",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"timeSliceDefinitions\": [\n    {\n      \"id\": \"MUC-DAY\",\n      \"name\": \"Day Use Full Day\",\n      \"template\": \"DayUse\",\n      \"checkInTime\": \"11:00:00\",\n      \"checkOutTime\": \"17:00:00\",\n      \"isUsed\": true\n    },\n    {\n      \"id\": \"MUC-DAY1\",\n      \"name\": \"Day Use First Flight\",\n      \"template\": \"DayUse\",\n      \"checkInTime\": \"11:00:00\",\n      \"checkOutTime\": \"13:30:00\",\n      \"isUsed\": true\n    },\n    {\n      \"id\": \"MUC-DAY2\",\n      \"name\": \"Day Use Second Flight\",\n      \"template\": \"DayUse\",\n      \"checkInTime\": \"13:30:00\",\n      \"checkOutTime\": \"17:00:00\",\n      \"isUsed\": false\n    },\n    {\n      \"id\": \"MUC-NIGHT\",\n      \"name\": \"Over Night\",\n      \"template\": \"OverNight\",\n      \"checkInTime\": \"17:00:00\",\n      \"checkOutTime\": \"11:00:00\",\n      \"isUsed\": false\n    }\n  ],\n  \"count\": 4\n}"
+    },
+    "TimeSliceDefinitionModel": {
+      "required": [
+        "checkInTime",
+        "checkOutTime",
+        "id",
+        "isUsed",
+        "name",
+        "template"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "template": {
+          "enum": [
+            "DayUse",
+            "OverNight"
+          ],
+          "type": "string"
+        },
+        "checkInTime": {
+          "description": "<br />A time (without fractional second part) as defined in the <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "checkOutTime": {
+          "description": "<br />A time (without fractional second part) as defined in the <a href=\"https://en.wikipedia.org/wiki/ISO_8601\">ISO8601:2004</a>",
+          "type": "string"
+        },
+        "isUsed": {
+          "type": "boolean"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ActionModel[TimeSliceDefinitionAction,NotAllowedTimeSliceDefinitionActionReason]"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "example": "{\n  \"id\": \"MUC-NIGHT\",\n  \"name\": \"Over Night\",\n  \"template\": \"OverNight\",\n  \"checkInTime\": \"17:00:00\",\n  \"checkOutTime\": \"11:00:00\",\n  \"isUsed\": true\n}"
+    }
+  },
+  "securityDefinitions": {
+    "oauth2": {
+      "type": "oauth2",
+      "flow": "implicit",
+      "authorizationUrl": "https://identity.apaleo.com/connect/authorize",
+      "scopes": {
+        "admin": "Full access",
+        "reservations.import": "Import reservations"
+      }
+    }
+  }
+}
